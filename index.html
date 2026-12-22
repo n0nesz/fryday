@@ -241,6 +241,42 @@ nav [aria-current],.stage nav [aria-current]{background:rgba(255,255,255,.68);co
 @media(max-width:1000px){nav{right:14px;padding:0 5px}.poster .food{height:calc(100% - 250px - var(--st) - var(--sb) - var(--ac,0px) - var(--th)*.74)}}
 @media(max-width:760px){nav{left:14px;top:calc(72px + var(--st))}header{min-height:140px;align-items:flex-start}.meta{bottom:206px;max-width:none;right:18px}.dots{padding:4px 0}}
 @media(prefers-reduced-transparency:reduce){body{--gl:#f6e6d3}.pl,.meta{background:var(--c)}.txt{background:#fff}.top>*{background:#fff}}
+nav .ic,nav .tobb{display:none}
+/* ── telefon: alsó menüsáv, kétoszlopos kártyák ── */
+@media(max-width:600px){
+ header{min-height:76px;align-items:center;flex-wrap:nowrap;padding-left:76px}.haz{left:14px}
+ nav,.pentek nav{left:10px;right:10px;top:auto;bottom:calc(8px + var(--sb));height:64px;max-width:none;overflow:visible;padding:0 4px;gap:2px;justify-content:space-between}
+ nav a,nav .tobb{flex:1 1 0;min-width:0;height:54px;min-height:54px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:999px;font:700 11px/1.1 Rethink,sans-serif;white-space:nowrap;text-align:center}
+ nav .ic{display:block;width:22px;height:22px}
+ nav .tobb.itt,nav.nyit .tobb{background:rgba(255,255,255,.68)}
+ nav .m-home,nav .m-log,nav .m-puska{display:none}
+ nav.nyit .m-home,nav.nyit .m-log,nav.nyit .m-puska{display:flex;flex-direction:row;justify-content:flex-start;gap:10px;position:absolute;right:0;width:200px;padding:0 20px;font-size:15px;background:#fbeee4;color:#17100d;box-shadow:0 8px 22px rgba(20,5,0,.35)}
+ nav.nyit .m-home{bottom:194px}nav.nyit .m-log{bottom:134px}nav.nyit .m-puska{bottom:74px}
+ #app{padding-bottom:calc(84px + var(--sb))}#app.v-rec{padding-bottom:calc(80px + var(--sb))}
+ .fel{right:14px;bottom:calc(84px + var(--sb))}#toast{bottom:calc(84px + var(--sb))}
+ .sub-page{padding:8px 16px 24px}
+ .poster .ttl,.pentek .poster .ttl{left:16px;right:16px;top:calc(86px + var(--st) + var(--ac,0px))}
+ .poster .food{width:88vw;top:calc(86px + var(--st) + var(--ac,0px) + var(--th)*.8);height:calc(100% - 345px - var(--st) - var(--sb) - var(--ac,0px) - var(--th)*.5)}
+ .dock{left:10px;right:10px;bottom:calc(80px + var(--sb));height:84px;border-radius:28px;padding-right:10px;gap:6px}
+ .thumbs{border-radius:28px 0 0 28px;padding:0 14px}.thumbs button{flex-basis:64px;height:70px;padding:5px}.ht{width:54px;height:60px;font-size:20px}
+ .dock .bite{font-size:15px;min-height:50px;padding:0 14px}
+ .meta{left:10px;right:10px;bottom:calc(172px + var(--sb));border-radius:24px;padding:12px 16px}.meta h1{font-size:19px}.meta p{margin-top:4px}.meta p b{font-size:46px}
+ .meta p span{flex-basis:100%;padding-right:130px;font-size:14px;margin-top:4px}
+ .see{right:20px;bottom:calc(182px + var(--sb));min-height:46px;font-size:16px;padding:0 18px}
+ .ajf{padding:36px 16px 20px}.all h2,.ajf h2{padding:0;font-size:76px}.all h2{padding:0 16px}.fil{padding:0 16px 22px}
+ .aj,.aj.nk,.res{grid-template-columns:repeat(2,minmax(0,1fr))}.aje{grid-column:1/-1}.aje>div{padding:22px 16px;gap:16px}.aje img{width:92px}
+ .pl{left:6px;right:6px;bottom:6px;padding:8px 10px;border-radius:18px;gap:0 10px}.band .no{font-size:27px}.band small{font-size:12px;margin-left:3px}
+ .band .hz{font-size:11.5px;line-height:1.25}.band .nf{padding:26px 0 96px}.nf i{font-size:14px;padding:10px 8px 0}.fav{right:8px;top:8px;width:44px;height:44px}
+ .polc{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.polc img{width:82%}.polc b{font-size:16px}.polc span{padding:12px 8px 0;font-size:14px}
+ .buy{padding:6px 16px}.scroll{padding:4px 12px}td,th{white-space:normal;padding:10px 6px 10px 0;font-size:13px}
+ .det .pic{height:46vh}.det .pic .full{width:100%;height:100%}.det .pic>.ttl{display:none}
+ .txt{padding:20px 18px calc(48px + var(--sb))}.top{top:calc(70px + var(--st))}
+ .pg{padding-left:18px;padding-right:18px}
+ .ctop{flex-wrap:wrap;gap:12px;padding-left:0}.ctop>a{margin-left:54px}.dots{width:100%;padding:4px}.dots button{flex:1 1 0;width:auto;min-width:0;height:40px}
+ .cdock{left:10px;right:10px;bottom:calc(10px + var(--sb));height:76px;gap:8px}.cdock .btn{font-size:18px;min-height:58px;padding:0 18px}.cdock .bite{min-width:0;flex:1}
+ .prep h1{font-size:66px}.num{font-size:30vh}
+}
+@media(max-width:600px){nav{--gl:rgba(255,255,255,.76)}.stp{grid-template-columns:minmax(0,1fr)}.say{min-width:0}.pg .oven{padding:14px 18px;gap:4px 18px}.pg .oven p{gap:0 18px;flex-wrap:wrap}.pg .oven p b{font-size:72px}.pg.tomor .oven p b{font-size:52px}.set{gap:12px 24px;padding:18px}.set dd{font-size:44px}}
 </style></head>
 <body><main id="app"></main><div id="over"></div><div id="toast" role="status"></div>
 <script>
@@ -258,7 +294,7 @@ const twoTemp=r=>Object.values(r.bake).find(b=>b.length>1);
 const deg=r=>{const b=twoTemp(r);return b?b.map(x=>x[0].replace("°","")).join(", majd "):""+r.t};
 const EGY=["","egy","kettő","három","négy","öt","hat","hét","nyolc","kilenc"],TIZ=["","tíz","húsz","harminc","negyven","ötven","hatvan","hetven","nyolcvan","kilencven"];
 const szam=n=>n>99||n<1?""+n:n%10===0?TIZ[n/10]:(n<10?"":n<20?"tizen":n<30?"huszon":TIZ[Math.floor(n/10)])+EGY[n%10];
-const I={haz:'<path d="M3 11.500 12 4l9 7.500M5.500 9.500V20H10v-5.500h4V20h4.500V9.500"/>',fel:'<path d="M12 20V5m-7 7 7-7 7 7"/>',le:'<path d="m6 9 6 6 6-6"/>',book:'<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Zm0 13a3 3 0 0 1 3-3h10"/>',muffin:'<path d="M5 11h14l-2 9H7L5 11Zm0 0a3 3 0 0 1 1-5 6 5 0 0 1 12 0 3 3 0 0 1 1 5m-9 3 .5 4m3.500-4-.5 4"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',heart:'<path d="M12 20S4 15 4 9a4.500 4.500 0 0 1 8-2.700A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11Z"/>',back:'<path d="M15 5 8 12l7 7"/>',kosar:'<path d="M3 9h18l-2 10H5L3 9Zm5 0 2-5m6 5-2-5M9 13v3m6-3v3m-3-3v3"/>',forma:'<path d="M2 9h20M4 9l1.600 8.500A2 2 0 0 0 7.600 19h8.800a2 2 0 0 0 2-1.500L20 9"/>',next:'<path d="M5 12h14m-6-6 6 6-6 6"/>',leaf:'<path d="M5 19c0-9 5-14 15-14 0 10-5 15-13 14M5 19c2-5 5-8 9-9"/>',ok:'<path d="m5 12.500 4.500 4.500L19 7"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',list:'<path d="M4 6l1.500 1.500L8 5M4 13l1.500 1.500L8 12M4 20l1.500 1.500L8 19M12 7h8M12 14h8M12 20h8"/>',star:'<path d="m12 3 2.700 5.800 6.300.800-4.600 4.300 1.200 6.200L12 17l-5.600 3.100 1.200-6.200L3 9.600l6.300-.800L12 3Z"/>',fan:'<circle cx="12" cy="12" r="2"/><path d="M12 10c-3-2-3-7 1-7 3 0 3 4-1 7Zm2 2c2-3 7-3 7 1 0 3-4 3-7-1Zm-2 2c3 2 3 7-1 7-3 0-3-4 1-7Zm-2-2c-2 3-7 3-7-1 0-3 4-3 7 1Z"/>'};
+const I={tobb:'<path d="M5 12h.01M12 12h.01M19 12h.01"/>',haz:'<path d="M3 11.500 12 4l9 7.500M5.500 9.500V20H10v-5.500h4V20h4.500V9.500"/>',fel:'<path d="M12 20V5m-7 7 7-7 7 7"/>',le:'<path d="m6 9 6 6 6-6"/>',book:'<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Zm0 13a3 3 0 0 1 3-3h10"/>',muffin:'<path d="M5 11h14l-2 9H7L5 11Zm0 0a3 3 0 0 1 1-5 6 5 0 0 1 12 0 3 3 0 0 1 1 5m-9 3 .5 4m3.500-4-.5 4"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',heart:'<path d="M12 20S4 15 4 9a4.500 4.500 0 0 1 8-2.700A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11Z"/>',back:'<path d="M15 5 8 12l7 7"/>',kosar:'<path d="M3 9h18l-2 10H5L3 9Zm5 0 2-5m6 5-2-5M9 13v3m6-3v3m-3-3v3"/>',forma:'<path d="M2 9h20M4 9l1.600 8.500A2 2 0 0 0 7.600 19h8.800a2 2 0 0 0 2-1.500L20 9"/>',next:'<path d="M5 12h14m-6-6 6 6-6 6"/>',leaf:'<path d="M5 19c0-9 5-14 15-14 0 10-5 15-13 14M5 19c2-5 5-8 9-9"/>',ok:'<path d="m5 12.500 4.500 4.500L19 7"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',list:'<path d="M4 6l1.500 1.500L8 5M4 13l1.500 1.500L8 12M4 20l1.500 1.500L8 19M12 7h8M12 14h8M12 20h8"/>',star:'<path d="m12 3 2.700 5.800 6.300.800-4.600 4.300 1.200 6.200L12 17l-5.600 3.100 1.200-6.200L3 9.600l6.300-.800L12 3Z"/>',fan:'<circle cx="12" cy="12" r="2"/><path d="M12 10c-3-2-3-7 1-7 3 0 3 4-1 7Zm2 2c2-3 7-3 7 1 0 3-4 3-7-1Zm-2 2c3 2 3 7-1 7-3 0-3-4 1-7Zm-2-2c-2 3-7 3-7-1 0-3 4-3 7 1Z"/>'};
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 /* ── tárolás ── */
 const load=(k,d)=>{try{return JSON.parse(localStorage[k])??d}catch(e){return d}},save=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch(e){toast("Nem sikerült menteni, mert betelt a tárhely.")}};
@@ -286,7 +322,8 @@ function atvisz(){let v=false;for(const k in TOROLT){const u=TOROLT[k];if(fav.de
 const V={rec:["","Főoldal"],all:["receptek","Receptek"],polc:["konyvespolc","Könyvespolc"],fav:["kedvencek","Kedvencek"],home:["itthon","Mi van itthon?"],shop:["bevasarlas","Bevásárlás"],log:["naplo","Napló"],puska:["puskatabla","Puskatábla"]};
 let view="",rDish=null,open=null,mul=1,NF={q:"",cat:"",dish:"",veg:false,book:""},F={...NF},listara=false,haza=false,AJ=null;
 const konyv=id=>KONYV.find(k=>k.id===id),pentek=()=>window.PENTEK??new Date().getDay()===5;
-const nav=()=>`<nav aria-label="Fő menü">${Object.entries(V).filter(([k])=>k!=="rec").map(([k,v])=>`<a href="#/${v[0]}" ${view===k?'aria-current="page"':""}>${v[1]}</a>`).join("")}</nav>`;
+const NI={all:"kosar",polc:"book",fav:"heart",shop:"list",home:"search",log:"star",puska:"fan"};
+const nav=()=>`<nav aria-label="Fő menü">${Object.entries(V).filter(([k])=>k!=="rec").map(([k,v])=>`<a class="m-${k}" href="#/${v[0]}" ${view===k?'aria-current="page"':""}>${ic(NI[k])}<span>${v[1]}</span></a>`).join("")}<button class="tobb${["home","log","puska"].includes(view)?" itt":""}" data-tobb aria-expanded="false">${ic("tobb")}<span>Több</span></button></nav>`;
 const head=()=>`<header><a class="logo" href="#/" aria-label="FRYday, kezdőlap">FRYDAY</a>${nav()}</header>`;
 /* fotó nélküli recept: óriási ételnév, mögötte minta a recept két színéből */
 const RAJZ={csirke:'<path d="M27 4c9 0 16 7 16 15 0 9-7 15-15 16-3 0-5 1-7 3l-6 6c1 3 0 6-3 6-2 0-3-1-3-3-2 0-4-1-4-3 0-3 3-4 6-3l6-6c2-2 3-4 3-7C11 13 18 4 27 4Z"/>',hus:'<path fill-rule="evenodd" d="M8 13C16 3 34 3 42 13c7 9 3 19-6 20-6 1-8 8-15 9C9 44 0 27 8 13Zm10 3a6 6 0 1 0 .1 0Z"/>',hal:'<path fill-rule="evenodd" d="M3 24C10 12 26 9 36 21l10-9c-3 8-3 16 0 24l-10-9C26 39 10 36 3 24Zm10-4a2.600 2.600 0 1 0 .1 0Z"/>',edes:'<path d="M9 25h30l-4 19H13L9 25Zm-2-3c-4-6 1-11 5-11C14 3 34 3 36 11c4 0 9 5 5 11H7Z"/>',sajt:'<path fill-rule="evenodd" d="M4 24 34 8c6 2 10 8 10 16H4Zm0 4h40v13H4V28Zm10 3a3.500 3.500 0 1 0 .1 0Zm17 2a3 3 0 1 0 .1 0Z"/>',krumpli:'<path d="M9 20V9h5v11zM15.500 20V3h5v17zM22 20V7h5v13zM28.500 20V2h5v18zM35 20V10h5v10zM6 23h11c2 5 13 5 15 0h11l-5 23H11z"/>',zold:'<path d="M6 42C4 18 18 6 43 5c1 24-11 37-32 34l-3 5-2-2Zm8-7C20 25 26 19 34 14 24 17 17 24 14 35Z"/>'};
@@ -345,7 +382,7 @@ const stars=n=>`<span class="st" role="img" aria-label="${n} csillag">${[1,2,3,4
 const last=id=>log.filter(e=>e.id===id).sort((a,b)=>b.k-a.k)[0];
 function logHtml(){const l=log.filter(e=>by(e.id)).sort((a,b)=>b.k-a.k);
  return `<section class="pan"><h2>Napló</h2>${l.length?`<ul class="log">${l.map(e=>{const r=by(e.id);return `<li><a href="#/recept/${r.id}">${full(r)}<span><b>${r.s}</b><em>${nap(e.d)}${e.p?`, ${e.p} perc`:""}</em>${e.s?stars(e.s):""}${e.t?`<q>${esc(e.t)}</q>`:""}</span></a><button data-logrm="${e.k}" aria-label="Bejegyzés törlése: ${r.s}, ${nap(e.d)}">${ic("x")}</button></li>`}).join("")}</ul>`:`<p class="sub">Itt gyűlnek a sütéseid. A sütés mód végén csillagot, tényleges időt és jegyzetet adhatsz, és legközelebb a recepten is látod.</p>`}
- <h3>Mentés és visszatöltés</h3><p class="sub">A mentésben a kedvencek, a napló, a bevásárlólista és az otthoni hozzávalók vannak. Így átviheted őket az iPad és a MacBook között.</p><div class="acts"><button class="btn" data-backup>Mentés fájlba</button><label class="btn line">Mentés visszatöltése<input class="vh" type="file" data-file="backup"></label></div>
+ <h3>Mentés és visszatöltés</h3><p class="sub">A mentésben a kedvencek, a napló, a bevásárlólista és az otthoni hozzávalók vannak. Így átviheted őket az iPad, az iPhone és a MacBook között.</p><div class="acts"><button class="btn" data-backup>Mentés fájlba</button><label class="btn line">Mentés visszatöltése<input class="vh" type="file" data-file="backup"></label></div>
  ${typeof CSOMAG==="undefined"?`<h3>Receptcsomag</h3><p class="sub">${R.length} recept van az appban. Új csomag betöltésekor a meglévők és a naplód is megmaradnak.</p><div class="acts"><label class="btn line">Új receptcsomag betöltése<input class="vh" type="file" data-file="pack"></label></div>`:""}</section>`}
 async function backup(){const f=new File([JSON.stringify({app:"fryday-mentes",v:1,d:ma(),fav:[...fav],pantry:[...pantry],shop,log})],`FRYday-mentes-${ma()}.json`,{type:"application/json"});
  try{if(matchMedia("(pointer:coarse)").matches&&navigator.canShare?.({files:[f]}))return await navigator.share({files:[f]})}catch(e){if(e.name==="AbortError")return}
@@ -418,6 +455,7 @@ function felfut(){allj();const y=scrollY,t0=performance.now(),D=380;if(calm||y<2
 document.addEventListener("click",e=>{if(e.metaKey||e.ctrlKey)return;if(e.target.closest(".haz,.logo")){e.preventDefault();haza=true;if(/^#?\/?$/.test(location.hash))route();else location.hash="#/"}
  else if(view==="all"&&e.target.closest("nav [aria-current]")){e.preventDefault();F={...NF};redraw();felfut()}});
 /* ── útvonal ── */
+document.addEventListener("click",e=>{if(!e.target.closest(".tobb"))$$("nav.nyit").forEach(n=>{n.classList.remove("nyit");$(".tobb",n).setAttribute("aria-expanded",false)})});
 function route(){const p=decodeURI(location.hash.replace(/^#\/?/,"")).split("/"),r=by(p[1]);
  if(!view){view=(!["recept","sutes"].includes(p[0])&&Object.keys(V).find(k=>V[k][0]===p[0]))||"rec";draw()}
  if(!R.length)return;
@@ -436,6 +474,7 @@ document.addEventListener("click",e=>{const b=e.target.closest(".btn,[data-fav],
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const d=b.dataset,has=k=>k in d;
  if(d.fav){fav.has(d.fav)?fav.delete(d.fav):fav.add(d.fav);saveFav();$$(`[data-fav="${d.fav}"]`).forEach(x=>x.setAttribute("aria-pressed",fav.has(d.fav)));if(view==="fav"&&!open)redraw();return}
  if(has("fel"))return felfut();
+ if(has("tobb"))return b.setAttribute("aria-expanded",b.parentElement.classList.toggle("nyit"));
  if(d.pick)return bite(by(d.pick));
  if(has("bite")){return bite(rnd(R.filter(r=>r!==rDish)))}
  if(d.f){const k=d.f;if(k==="veg")F.veg=!F.veg;else F[k]=F[k]===d.v?"":d.v;$$("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="veg"?F.veg:F[x.dataset.f]===x.dataset.v));return frissit()}
