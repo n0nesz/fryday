@@ -278,6 +278,8 @@ nav .ic,nav .tobb{display:none}
 }
 @media(max-width:600px){nav{--gl:rgba(255,255,255,.76)}.stp{grid-template-columns:minmax(0,1fr)}.say{min-width:0}.pg .oven{padding:14px 18px;gap:4px 18px}.pg .oven p{gap:0 18px;flex-wrap:wrap}.pg .oven p b{font-size:72px}.pg.tomor .oven p b{font-size:52px}.set{gap:12px 24px;padding:18px}.set dd{font-size:44px}}
 .fx{position:fixed;z-index:200;display:block;pointer-events:none}
+/* a sor a szöveggel együtt nőjön, különben az üveglap a képernyő aljánál véget ér */
+.det{grid-auto-rows:max-content}
 </style></head>
 <body><main id="app"></main><div id="over"></div><div id="toast" role="status"></div>
 <script>
