@@ -183,6 +183,31 @@ header{padding-left:98px}.ctop{padding-left:68px}
 @media(min-width:761px) and (max-width:1000px){.txt{padding-left:88px;padding-right:44px}}
 @media(max-width:760px){.aj,.aj.nk{grid-template-columns:1fr}.ctop{padding-left:58px}.leb{width:50px;height:50px}}
 .aj .cell{container-type:inline-size}.aj .band .nm{font-size:min(52px,16.2cqi)}
+/* ── üveghatás, csak a főoldalon (v-rec) ── */
+.pl{display:contents}
+.v-rec,.v-rec~.leb{--gl:rgba(255,255,255,.58);--bl:blur(16px) saturate(1.9);--rim:inset 0 1px 0 rgba(255,255,255,.85),inset 1px 0 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.28),inset 0 -10px 18px -12px rgba(255,255,255,.55),0 10px 28px rgba(20,5,0,.24)}
+.v-rec nav,.v-rec .dock,.v-rec .see,.v-rec~.leb{background:linear-gradient(170deg,rgba(255,255,255,.22),rgba(255,255,255,0) 45%),var(--gl);-webkit-backdrop-filter:var(--bl);backdrop-filter:var(--bl);box-shadow:var(--rim);color:#17100d;border:0}
+.v-rec .stage>header{position:static}
+.v-rec nav{position:fixed;z-index:60;right:22px;top:calc(12px + var(--st));height:56px;padding:0 8px;border-radius:999px;align-items:center;--foc:#17100d}
+.v-rec .logo{position:relative;z-index:5}
+.v-rec .dock{left:18px;right:18px;bottom:calc(16px + var(--sb));height:104px;padding:0 16px 0 0;border-radius:34px;--foc:#17100d}
+.v-rec .thumbs{border-radius:34px 0 0 34px;-webkit-mask:linear-gradient(90deg,#0000 0,#000 26px calc(100% - 26px),#0000);mask:linear-gradient(90deg,#0000 0,#000 26px calc(100% - 26px),#0000)}
+.v-rec .thumbs [aria-pressed=true]{background:rgba(255,255,255,.62);border-radius:22px;box-shadow:inset 0 1px 0 #fff}
+.v-rec .bite,.v-rec .ajf .btn{background:linear-gradient(180deg,#ffe36b,#ffd21f 45%,#ffc800);box-shadow:inset 0 1.5px 0 #fff9,inset 0 -8px 14px -8px #fff8,0 6px 16px rgba(20,5,0,.22)}
+.v-rec .poster .food{height:calc(100% - 128px - var(--st) - var(--sb) - var(--ac,0px) - var(--th)*.5)}
+.v-rec .meta{left:18px;bottom:calc(134px + var(--sb));border-radius:28px;padding:14px 20px 12px;max-width:min(520px,62%);background:linear-gradient(170deg,rgba(255,255,255,.2),rgba(255,255,255,0) 50%),color-mix(in srgb,var(--c) 80%,transparent);-webkit-backdrop-filter:var(--bl);backdrop-filter:var(--bl);box-shadow:var(--rim)}.v-rec .see{right:22px;bottom:calc(140px + var(--sb))}
+.v-rec .pt{bottom:calc(226px + var(--sb))}
+/* kártyák: a fotó végigfut, a felirat a recept saját színére festett üveglapon ül */
+.v-rec .aj .band{position:relative;padding:0;display:block;aspect-ratio:.7;height:auto}
+.v-rec .aj .band .full{width:100%;height:100%;margin:0;aspect-ratio:auto;object-fit:cover}
+.v-rec .aj .nf{padding:30px 0 120px}
+.v-rec .aj .pl{position:absolute;left:10px;right:10px;bottom:10px;border-radius:24px;padding:12px 16px 11px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px;background:linear-gradient(170deg,rgba(255,255,255,.2),rgba(255,255,255,0) 50%),color-mix(in srgb,var(--c) 74%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 1px 0 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.2),0 6px 18px rgba(20,5,0,.22)}
+.v-rec .aj .band .nm{font-size:min(50px,15.2cqi)}
+.v-rec .aj .band .hz{min-height:0;margin-bottom:4px;font-size:15px}
+.v-rec .aj .fav{background:rgba(255,255,255,.66);box-shadow:inset 0 1px 0 #fff,0 4px 12px rgba(20,5,0,.2)}
+@media(max-width:1000px){.v-rec nav{right:14px;padding:0 5px}.v-rec .poster .food{height:calc(100% - 250px - var(--st) - var(--sb) - var(--ac,0px) - var(--th)*.74)}}
+@media(max-width:760px){.v-rec nav{left:14px;top:calc(72px + var(--st))}.v-rec .meta{bottom:206px;max-width:none;right:18px}}
+@media(prefers-reduced-transparency:reduce){.v-rec,.v-rec~.leb{--gl:#f6e6d3}.pl{background:var(--c)}}
 </style></head>
 <body><main id="app"></main><div id="over"></div><div id="toast" role="status"></div>
 <script>
@@ -240,7 +265,7 @@ const full=(r,a="")=>!IMG[r.id]?foSor(r):`<img class="full" src="${IMG[r.id]||""
 const ck=r=>`--c:${r.look[0]};--k:${r.look[1]}`;
 const ttl=r=>`<div class="ttl" aria-hidden="true"><span>${r.look[2]}</span><span>${r.look[3]}</span></div>`;
 const heart=r=>`<button class="fav" data-fav="${r.id}" aria-pressed="${fav.has(r.id)}" aria-label="Kedvenc: ${r.s}">${ic("heart")}</button>`;
-const band=r=>`<div class="cell"><a class="band" href="#/recept/${r.id}" style="${ck(r)}">${full(r)}${IMG[r.id]?`<span class="nm">${r.s}</span>`:`<span class="vh">${r.n}</span><span class="hz">${fok(r)}</span>`}<span class="no">${r.t}°</span><span class="no">${mm(r)}<small>perc</small></span></a>${heart(r)}</div>`;
+const band=r=>`<div class="cell"><a class="band" href="#/recept/${r.id}" style="${ck(r)}">${full(r)}<span class="pl">${IMG[r.id]?`<span class="nm">${r.s}</span>`:`<span class="vh">${r.n}</span><span class="hz">${fok(r)}</span>`}<span class="no">${r.t}°</span><span class="no">${mm(r)}<small>perc</small></span></span></a>${heart(r)}</div>`;
 function list(){const q=plain(F.q.trim());return R.filter(r=>(!F.cat||r.c===F.cat)&&(!F.dish||r.d===F.dish)&&(!F.veg||r.v)&&(!F.book||r.b===F.book)&&(!q||plain(r.n+" "+r.s+" "+r.i.map(x=>x[2]).join(" ")).includes(q)))}
 const fil=()=>{const b=(k,v,l,i="")=>`<button data-f="${k}" data-v="${v}" aria-pressed="${k==="veg"?F.veg:F[k]===v}">${i}${l}</button>`;return `<div class="fil"><label class="find">${ic("search")}<span class="vh">Keresés</span><input type="search" placeholder="Étel vagy hozzávaló" value="${esc(F.q)}" enterkeyhint="search" autocomplete="off"></label>${KONYV.length?`<label class="sel">${ic("book")}<span class="vh">Könyv</span><select data-sel="book"><option value="">Minden könyv</option>${KONYV.map(k=>`<option value="${k.id}" ${F.book===k.id?"selected":""}>${k.r}</option>`).join("")}</select>${ic("le")}</label>`:""}<div class="fb" role="group" aria-label="Szűrők">${b("cat","falat","Falatok")}${b("cat","fo","Főételek")}${b("cat","edes","Édesség")}${b("veg","1","Húsmentes",ic("leaf"))}${b("dish","kosar","Kosár",ic("kosar"))}${b("dish","forma","Sütőforma",ic("forma"))}${b("dish","muffin","Muffinforma",ic("muffin"))}</div></div>`};
 const allTtl=()=>konyv(F.book)?.n||"Mind a "+szam(R.length);
