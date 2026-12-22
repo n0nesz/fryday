@@ -183,31 +183,64 @@ header{padding-left:98px}.ctop{padding-left:68px}
 @media(min-width:761px) and (max-width:1000px){.txt{padding-left:88px;padding-right:44px}}
 @media(max-width:760px){.aj,.aj.nk{grid-template-columns:1fr}.ctop{padding-left:58px}.leb{width:50px;height:50px}}
 .aj .cell{container-type:inline-size}.aj .band .nm{font-size:min(52px,16.2cqi)}
-/* ── üveghatás, csak a főoldalon (v-rec) ── */
-.pl{display:contents}
-.v-rec,.v-rec~.leb{--gl:rgba(255,255,255,.58);--bl:blur(16px) saturate(1.9);--rim:inset 0 1px 0 rgba(255,255,255,.85),inset 1px 0 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.28),inset 0 -10px 18px -12px rgba(255,255,255,.55),0 10px 28px rgba(20,5,0,.24)}
-.v-rec nav,.v-rec .dock,.v-rec .see,.v-rec~.leb{background:linear-gradient(170deg,rgba(255,255,255,.22),rgba(255,255,255,0) 45%),var(--gl);-webkit-backdrop-filter:var(--bl);backdrop-filter:var(--bl);box-shadow:var(--rim);color:#17100d;border:0}
-.v-rec .stage>header{position:static}
-.v-rec nav{position:fixed;z-index:60;right:22px;top:calc(12px + var(--st));height:56px;padding:0 8px;border-radius:999px;align-items:center;--foc:#17100d}
-.v-rec .logo{position:relative;z-index:5}
-.v-rec .dock{left:18px;right:18px;bottom:calc(16px + var(--sb));height:104px;padding:0 16px 0 0;border-radius:34px;--foc:#17100d}
-.v-rec .thumbs{border-radius:34px 0 0 34px;-webkit-mask:linear-gradient(90deg,#0000 0,#000 26px calc(100% - 26px),#0000);mask:linear-gradient(90deg,#0000 0,#000 26px calc(100% - 26px),#0000)}
-.v-rec .thumbs [aria-pressed=true]{background:rgba(255,255,255,.62);border-radius:22px;box-shadow:inset 0 1px 0 #fff}
-.v-rec .bite,.v-rec .ajf .btn{background:linear-gradient(180deg,#ffe36b,#ffd21f 45%,#ffc800);box-shadow:inset 0 1.5px 0 #fff9,inset 0 -8px 14px -8px #fff8,0 6px 16px rgba(20,5,0,.22)}
-.v-rec .poster .food{height:calc(100% - 128px - var(--st) - var(--sb) - var(--ac,0px) - var(--th)*.5)}
-.v-rec .meta{left:18px;bottom:calc(134px + var(--sb));border-radius:28px;padding:14px 20px 12px;max-width:min(520px,62%);background:linear-gradient(170deg,rgba(255,255,255,.2),rgba(255,255,255,0) 50%),color-mix(in srgb,var(--c) 80%,transparent);-webkit-backdrop-filter:var(--bl);backdrop-filter:var(--bl);box-shadow:var(--rim)}.v-rec .see{right:22px;bottom:calc(140px + var(--sb))}
-.v-rec .pt{bottom:calc(226px + var(--sb))}
-/* kártyák: a fotó végigfut, a felirat a recept saját színére festett üveglapon ül */
-.v-rec .aj .band{position:relative;padding:0;display:block;aspect-ratio:.7;height:auto}
-.v-rec .aj .band .full{width:100%;height:100%;margin:0;aspect-ratio:auto;object-fit:cover}
-.v-rec .aj .nf{padding:30px 0 120px}
-.v-rec .aj .pl{position:absolute;left:10px;right:10px;bottom:10px;border-radius:24px;padding:12px 16px 11px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px;background:linear-gradient(170deg,rgba(255,255,255,.2),rgba(255,255,255,0) 50%),color-mix(in srgb,var(--c) 74%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 1px 0 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.2),0 6px 18px rgba(20,5,0,.22)}
-.v-rec .aj .band .nm{font-size:min(50px,15.2cqi)}
-.v-rec .aj .band .hz{min-height:0;margin-bottom:4px;font-size:15px}
-.v-rec .aj .fav{background:rgba(255,255,255,.66);box-shadow:inset 0 1px 0 #fff,0 4px 12px rgba(20,5,0,.2)}
-@media(max-width:1000px){.v-rec nav{right:14px;padding:0 5px}.v-rec .poster .food{height:calc(100% - 250px - var(--st) - var(--sb) - var(--ac,0px) - var(--th)*.74)}}
-@media(max-width:760px){.v-rec nav{left:14px;top:calc(72px + var(--st))}.v-rec .meta{bottom:206px;max-width:none;right:18px}}
-@media(prefers-reduced-transparency:reduce){.v-rec,.v-rec~.leb{--gl:#f6e6d3}.pl{background:var(--c)}}
+/* ── üveghatás az egész appban: az üveg a lebegő és vezérlő rétegé, a tartalom színe marad ── */
+body{--gl:rgba(255,255,255,.58);--bl:blur(16px) saturate(1.9);--feny:linear-gradient(170deg,rgba(255,255,255,.22),rgba(255,255,255,0) 45%);--rim:inset 0 1px 0 rgba(255,255,255,.85),inset 1px 0 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.28),inset 0 -10px 18px -12px rgba(255,255,255,.55),0 10px 28px rgba(20,5,0,.24);--rim2:inset 0 1px 0 rgba(255,255,255,.42),inset 1px 0 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(255,255,255,.12)}
+#app{isolation:isolate}
+#app:not(.v-rec):after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(90vw 70vh at 88% 0,#a51f1d 0,#a51f1d00 70%),radial-gradient(80vw 70vh at 0 100%,#96401a 0,#96401a00 70%),#4b0d16}
+nav,.dock,.see,.leb,.cdock,.dots,.ctop>a,#toast{background:var(--feny),var(--gl);-webkit-backdrop-filter:var(--bl);backdrop-filter:var(--bl);box-shadow:var(--rim);color:#17100d;border:0;--foc:#17100d}
+.stage>header{position:static}
+nav{position:fixed;z-index:60;right:22px;top:calc(12px + var(--st));height:56px;padding:0 8px;border-radius:999px;align-items:center}
+nav [aria-current],.stage nav [aria-current]{background:rgba(255,255,255,.68);color:#17100d;box-shadow:inset 0 1px 0 #fff}
+.logo{position:relative;z-index:5}header{min-height:86px}
+.btn:not(.line,.see,.go),.cdock .bite{background:linear-gradient(180deg,#ffe36b,#ffd21f 45%,#ffc800);color:#17100d;box-shadow:inset 0 1.5px 0 #fff9,inset 0 -8px 14px -8px #fff8,0 6px 16px rgba(20,5,0,.22)}
+.btn.line{border:0;background:var(--feny),rgba(255,255,255,.14);box-shadow:var(--rim2),0 6px 16px rgba(20,5,0,.14)}
+/* főoldal */
+.dock{left:18px;right:18px;bottom:calc(16px + var(--sb));height:104px;padding:0 16px 0 0;border-radius:34px}
+.thumbs{border-radius:34px 0 0 34px;-webkit-mask:linear-gradient(90deg,#0000 0,#000 26px calc(100% - 26px),#0000);mask:linear-gradient(90deg,#0000 0,#000 26px calc(100% - 26px),#0000)}
+.thumbs [aria-pressed=true]{background:rgba(255,255,255,.62);border-radius:22px;box-shadow:inset 0 1px 0 #fff}
+.poster .food{height:calc(100% - 128px - var(--st) - var(--sb) - var(--ac,0px) - var(--th)*.5)}
+.meta{left:18px;bottom:calc(134px + var(--sb));border-radius:28px;padding:14px 20px 12px;max-width:min(520px,62%);background:var(--feny),color-mix(in srgb,var(--c) 80%,transparent);-webkit-backdrop-filter:var(--bl);backdrop-filter:var(--bl);box-shadow:var(--rim)}
+.see{right:22px;bottom:calc(140px + var(--sb))}.pt{bottom:calc(226px + var(--sb))}
+/* kártyák: a fotó végigfut, a felirat a recept színére festett üveglapon ül */
+.cell{container-type:inline-size;aspect-ratio:.7;content-visibility:auto}
+.band{position:relative;padding:0;display:block;height:100%}
+.band .full{width:100%;height:100%;margin:0;aspect-ratio:auto;object-fit:cover}
+.band .nf{padding:30px 0 120px}
+.pl{position:absolute;left:10px;right:10px;bottom:10px;border-radius:24px;padding:12px 16px 11px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px;background:var(--feny),color-mix(in srgb,var(--c) 74%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 1px 0 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.2),0 6px 18px rgba(20,5,0,.22)}
+.band .nm,.aj .band .nm{font-size:min(50px,15.2cqi)}
+.band .hz{min-height:0;margin-bottom:4px;font-size:15px}
+.fav{background:rgba(255,255,255,.66);box-shadow:inset 0 1px 0 #fff,0 4px 12px rgba(20,5,0,.2)}
+/* szűrők, mezők, lapok */
+.fil button,.find,.sel,.chips button{border:0;background:var(--feny),rgba(255,255,255,.13);box-shadow:var(--rim2)}
+.fil [aria-pressed=true]{background:rgba(255,238,215,.94);color:#4b0d16}.chips [aria-pressed=true]{background:linear-gradient(180deg,#ffe36b,#ffd21f 60%);color:#17100d}
+.have a,.log li,.buy,.scroll{background:var(--feny),rgba(255,255,255,.1);box-shadow:var(--rim2);border-radius:26px}
+.have a{padding:12px}.log li{border:0;padding:0 12px 0 14px;margin-bottom:12px}.buy{padding:8px 22px}.scroll{padding:6px 22px 10px}tbody tr:last-child td{border-bottom:0}
+.have .full,.log .full{border-radius:16px;overflow:hidden}
+.from>div{border-radius:22px;overflow:hidden;box-shadow:var(--rim2)}
+.polc span{border-top-color:rgba(255,232,205,.3)}
+.start>div{background:var(--feny),rgba(255,255,255,.14);box-shadow:var(--rim2);border-radius:32px;padding:28px}
+#toast{--gl:rgba(255,255,255,.8);border-radius:24px}
+/* receptoldal: a fotó színei derengenek át a világos üveglapon */
+.det{background:var(--c)}
+.det:before{content:"";position:fixed;inset:-90px;z-index:-1;background:var(--foto,none) center/cover;filter:blur(50px) saturate(1.5)}
+.txt{background:rgba(255,255,255,.84);min-height:var(--vh)}
+.top{position:sticky;top:calc(14px + var(--st));z-index:3;pointer-events:none}.top>*{pointer-events:auto;border:0;border-radius:999px;background:var(--feny),rgba(255,255,255,.62);-webkit-backdrop-filter:var(--bl);backdrop-filter:var(--bl);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.6),0 6px 18px rgba(20,5,0,.2)}
+.set{border-radius:28px;background:var(--feny),color-mix(in srgb,var(--c) 90%,transparent);box-shadow:var(--rim)}
+.det .go{background:linear-gradient(180deg,#5a3325,#2a120b 55%);box-shadow:inset 0 1.5px 0 #fff6,0 8px 18px rgba(20,5,0,.28)}
+.det .btn.line,.det .mul button{border:0;background:rgba(255,255,255,.6);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(42,18,11,.16),0 4px 12px rgba(20,5,0,.1)}
+.mul button,.det .mul button{border-radius:999px}.det .mul [aria-pressed=true]{background:#2a120b;color:#fff}
+.note{border-radius:24px;background:color-mix(in srgb,var(--c) 22%,rgba(255,255,255,.72));box-shadow:inset 0 1px 0 #fffc,0 4px 14px rgba(20,5,0,.08)}
+.megj{border-radius:18px;background:#ffe9a8e0;box-shadow:inset 0 1px 0 #fff}
+/* sütés mód */
+.pages{inset:0}.pg{padding-bottom:calc(120px + var(--sb))}
+.cdock{z-index:6;left:18px;right:18px;bottom:calc(14px + var(--sb));height:88px;padding:0 10px;border-radius:999px}
+.cdock .btn.line{background:rgba(255,255,255,.5);box-shadow:inset 0 1px 0 #fff}
+.dots{border-radius:999px;padding:4px}.ctop>a{min-height:54px}
+.pg .mul button{border:0;background:var(--feny),color-mix(in srgb,var(--k) 16%,transparent);box-shadow:var(--rim2)}.pg .mul [aria-pressed=true]{background:var(--k)}
+.oven{border-radius:32px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -12px 22px -14px rgba(255,255,255,.5),0 10px 26px rgba(20,5,0,.2)}
+@media(max-width:1000px){nav{right:14px;padding:0 5px}.poster .food{height:calc(100% - 250px - var(--st) - var(--sb) - var(--ac,0px) - var(--th)*.74)}}
+@media(max-width:760px){nav{left:14px;top:calc(72px + var(--st))}header{min-height:140px;align-items:flex-start}.meta{bottom:206px;max-width:none;right:18px}.dots{padding:4px 0}}
+@media(prefers-reduced-transparency:reduce){body{--gl:#f6e6d3}.pl,.meta{background:var(--c)}.txt{background:#fff}.top>*{background:#fff}}
 </style></head>
 <body><main id="app"></main><div id="over"></div><div id="toast" role="status"></div>
 <script>
@@ -344,7 +377,7 @@ const gepSor=r=>{const g=r.g,s=g&&PUSKA[g[1]];if(!s)return null;const m=s[1].mat
 const nagyTxt=r=>{const g=gepSor(r);if(g?.max&&g.db){const x=g.db*mul;return x>g.max?`Ez az adag kb. ${fmt(x)} ${g.e}, a kézikönyv szerint egyszerre legfeljebb ${g.max} ${g.e} süthető. Süsd ${szam(Math.ceil(x/g.max)).replace("kettő","két")} körben.`:""}return mul>1?BIG:""};
 const gepHtml=r=>{const g=gepSor(r);return r.g?`<p class="note gep"><b>A te gépeden</b>${g?`A kézikönyvben: ${g.s[0]}, ${g.s[1]}, ${g.s[2]}, ${g.s[3]}. `:""}${r.g[0]?`Van hozzá Auto-Cook program is: ${r.g[0]}. Az maga állítja a hőfokot és az időt, ezért eltérhet a recepttől.`:""}</p>`:""};
 const cookLabel=r=>cookAt?.id===r.id&&cookAt.i>0?"Sütés folytatása":"Sütés indítása";
-function showDet(id){$(".det")?.remove();const r=by(id),e=last(id),d=document.createElement("article");if(open!==id)mul=cookAt?.id===id?cookAt.m:shop.r[id]||1;open=id;d.className="det";d.setAttribute("aria-label",r.n);d.style.cssText=ck(r);
+function showDet(id){$(".det")?.remove();const r=by(id),e=last(id),d=document.createElement("article");if(open!==id)mul=cookAt?.id===id?cookAt.m:shop.r[id]||1;open=id;d.className="det";d.setAttribute("aria-label",r.n);d.style.cssText=ck(r)+(IMG[r.id]?`;--foto:url("${IMG[r.id]}")`:"");
  d.innerHTML=`<div class="pic">${IMG[r.id]?ttl(r)+full(r):foSor(r,`<i>${fok(r)}</i>`)}</div><div class="txt"><div class="top"><a href="#/${V[view][0]}" data-close>${ic("back")}Vissza</a><button data-fav="${id}" aria-pressed="${fav.has(id)}">${ic("heart")}Kedvenc</button></div><h1>${r.n}</h1>${konyv(r.b)?`<p class="src">${konyv(r.b).n}, ${konyv(r.b).a}</p>`:""}${konyv(r.b)?.megj?`<p class="megj">${ic("fan")}<span>${konyv(r.b).megj}</span></p>`:""}<dl class="set"><div><dt>Hőfok</dt><dd>${deg(r)} °C</dd></div><div><dt>Sütés</dt><dd>${mm(r)} perc</dd></div><div><dt>Ventilátor</dt><dd>${r.f?"Nagy":"Kis"}</dd></div><div><dt>Miben</dt><dd>${DISH[r.d]}</dd></div></dl>
  <div class="acts"><a class="btn go" href="#/sutes/${id}">${cookLabel(r)} ${ic("next")}</a><button class="btn line" data-shop="${id}" aria-pressed="${id in shop.r}">${shopLabel(id)}</button></div>
  ${e?`<p class="note"><b>Legutóbb, ${nap(e.d)}</b>${e.p?`${e.p} perc. `:""}${e.s?stars(e.s):""}${e.t?`<br>${esc(e.t)}`:""}</p>`:""}
