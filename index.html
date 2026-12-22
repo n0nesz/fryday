@@ -100,6 +100,7 @@ label:has(:checked)>span,label:has(:checked)>b{text-decoration:line-through;opac
 .num{font:700 min(78vh,44vw)/.8 Humane;padding:.07em 0 0 .02em;min-width:.24em}
 .say h1{font-size:clamp(28px,3.5vw,50px);line-height:1.16;font-weight:700;letter-spacing:-.02em;text-wrap:pretty;max-width:25ch}
 .use{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 30px;margin-top:30px;font-size:20px;font-weight:600}.use li{display:flex;align-items:baseline;gap:9px}.use b{font:700 52px/.8 Humane;padding-top:9px;white-space:nowrap}
+.tomor .use{margin-top:18px;gap:2px 20px;font-size:17px}.tomor .use b{font-size:34px}.tomor .oven{margin-top:18px;padding:12px 20px}.tomor .oven p b{font-size:clamp(64px,8vw,100px)}
 .oven{margin-top:30px;background:var(--k);color:var(--c);padding:18px 26px 20px;display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;font-weight:700;font-size:19px;width:fit-content;max-width:100%}
 .oven p{display:flex;align-items:baseline;gap:0 30px}.oven div{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:4px}.oven p b{font:700 clamp(100px,13vw,170px)/.8 Humane;padding-top:.09em;white-space:nowrap}.oven p:has(~p) b,.oven p~p b{font-size:clamp(80px,9vw,118px)}.oven i{font-style:normal}
 .oven span{display:inline-flex;gap:8px;align-items:center}.oven .was{border-left:2px solid;padding-left:26px}
@@ -272,8 +273,9 @@ function showCook(id){if(ck_)return;const r=by(id),res=cookAt?.id===id;if(res)mu
  d.innerHTML=`<div class="pages">${pageHtml(r,ck_.i)}</div><div class="cdock"><button class="btn line" data-step="-1">${ic("back")}<span>Előző</span></button><p>${setHtml(r)}</p><button class="btn bite" data-step="1"></button></div><p class="vh" aria-live="polite"></p>`;$("#over").append(d);$(".det").inert=true;dockState();wake();$("[data-step='1']",d).focus({preventScroll:true});
  let p=null;const g=$(".pages",d);g.addEventListener("pointerdown",e=>{p=e.target.closest("button,a,input,textarea,label")?null:{x:e.clientX,y:e.clientY}});g.addEventListener("pointerup",e=>{if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)toStep(ck_.i+(dx<0?1:-1))})}
 function keepCook(){const {r,i,got}=ck_;cookAt={id:r.id,i,m:mul,got:[...got]};saveCook()}
-function dockState(){const {r,i}=ck_,n=r.l.length;$("[data-step='-1']").disabled=i===0;const b=$("[data-step='1']");b.style.visibility=i>n?"hidden":"";$(".cdock p").style.visibility=i>n?"hidden":"";b.innerHTML=(i===0?"Kezdjük":i===n?"Kész vagyok":"Következő")+" "+ic("next")}
-async function toStep(i){if(!ck_)return;const {r}=ck_,n=r.l.length;if(i<0||i>n+1||i===ck_.i)return;const fwd=i>ck_.i,par=(i-ck_.i)%2,box=$(".cook .pages");ck_.i=i;keepCook();const olds=$$(".pg",box),old=olds.pop();olds.forEach(x=>x.remove());old.inert=true;box.insertAdjacentHTML("afterbegin",pageHtml(r,i));dockState();$(".cook>[aria-live]").textContent=i===0?"Hozzávalók":i>n?"Kész":`${i}. lépés: ${r.l[i-1]}`;
+function dockState(){const {r,i}=ck_,n=r.l.length;$("[data-step='-1']").disabled=i===0;const b=$("[data-step='1']");b.style.visibility=i>n?"hidden":"";$(".cdock p").style.visibility=i>n?"hidden":"";b.innerHTML=(i===0?"Kezdjük":i===n?"Kész vagyok":"Következő")+" "+ic("next");fitStep();document.fonts?.load("700 20px Rethink").then(fitStep)}
+const fitStep=()=>{const g=$(".cook .pg"),h=g&&$(".say h1",g);if(!h)return;g.classList.remove("tomor");h.style.fontSize="";const big=parseFloat(getComputedStyle(h).fontSize),fits=m=>{let s=big;h.style.fontSize="";while(g.scrollHeight>g.clientHeight+1&&s>m)h.style.fontSize=--s+"px";return g.scrollHeight<=g.clientHeight+1};if(!fits(28)){g.classList.add("tomor");fits(22)}};
+async function toStep(i){if(!ck_)return;const {r}=ck_,n=r.l.length;if(i<0||i>n+1||i===ck_.i)return;const fwd=i>ck_.i,par=(i-ck_.i)%2,box=$(".cook .pages");ck_.i=i;keepCook();const olds=$$(".pg",box),old=olds.pop();olds.forEach(x=>x.remove());old.inert=true;box.insertAdjacentHTML("afterbegin",pageHtml(r,i));fitStep();dockState();$(".cook>[aria-live]").textContent=i===0?"Hozzávalók":i>n?"Kész":`${i}. lépés: ${r.l[i-1]}`;
  if(fwd&&par&&!calm){old.style.zIndex=2;await eat(old,3,110,box)}old.remove()}
 function closeCook(){if(!ck_)return;const {r,i}=ck_;if(i===0&&!ck_.got.size&&cookAt?.id===r.id){cookAt=null;saveCook()}ck_=null;lock?.release?.();lock=null;$(".cook")?.remove();const d=$(".det");if(d){d.inert=false;const go=$(".go",d);if(go){go.innerHTML=cookLabel(r)+" "+ic("next");go.focus({preventScroll:true})}syncMul()}}
 function syncMul(){const r=by(open),d=$(".det");if(r&&d){$(".ing",d).innerHTML=ingHtml(r,mul);$(".note.big",d).hidden=mul===1}$$("[data-mul]").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.mul===mul));const c=$(".cook .chk");if(c){c.innerHTML=chkHtml(ck_.r);$(".cbig").hidden=mul===1}}
@@ -287,6 +289,11 @@ function route(){const p=decodeURI(location.hash.replace(/^#\/?/,"")).split("/")
 addEventListener("hashchange",route);
 /* ── üzenet ── */
 let tt;function toast(m,undo){const t=$("#toast");t.innerHTML=`<span>${esc(m)}</span>${undo?`<button>Visszavonás</button>`:""}`;t.className="on";if(undo)$("button",t).onclick=()=>{undo();t.className=""};clearTimeout(tt);tt=setTimeout(()=>t.className="",undo?8e3:4500)}
+/* ── hangok ── két nagyon halk, helyben előállított hang: roppanás a harapásra, koppanás a többi akciógombra */
+let ac;function hang(crunch){try{ac||=new (window.AudioContext||window.webkitAudioContext)();ac.resume();const t=ac.currentTime,g=ac.createGain();g.connect(ac.destination);
+ if(crunch){const n=ac.sampleRate*.18|0,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(Math.random()<.12?1:.15)*(1-i/n)**2;const s=ac.createBufferSource(),f=ac.createBiquadFilter();s.buffer=b;f.type="highpass";f.frequency.value=1400;g.gain.value=.09;s.connect(f).connect(g);s.start(t)}
+ else{const o=ac.createOscillator();o.frequency.setValueAtTime(660,t);o.frequency.exponentialRampToValueAtTime(440,t+.07);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.035,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(g);o.start(t);o.stop(t+.1)}}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest(".btn,[data-fav]");if(b&&!b.disabled)hang("bite" in b.dataset)},true);
 /* ── események ── */
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const d=b.dataset,has=k=>k in d;
  if(d.fav){fav.has(d.fav)?fav.delete(d.fav):fav.add(d.fav);saveFav();$$(`[data-fav="${d.fav}"]`).forEach(x=>x.setAttribute("aria-pressed",fav.has(d.fav)));if(view==="fav"&&!open)redraw();return}
@@ -314,7 +321,7 @@ document.addEventListener("submit",e=>{const f=e.target;e.preventDefault();
  if(f.dataset.form==="log"){const {r}=ck_;log.push({k:Date.now(),id:r.id,d:ma(),p:+$("output",f).value,s:+f.s.value||0,t:f.t.value.trim()});saveLog();cookAt=null;saveCook();ck_.i=0;ck_.got.clear();open=null;location.hash="#/recept/"+r.id;toast("Elmentve a naplóba. Jó étvágyat!")}});
 document.addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;const dir={ArrowRight:1,ArrowLeft:-1}[e.key];
  if(ck_){if(dir)toStep(ck_.i+dir);else if(e.key==="Escape")location.hash="#/recept/"+ck_.r.id}else if(open){if(e.key==="Escape")location.hash="#/"+V[view][0]}else if(dir&&view==="rec"&&R.length)step(dir)});
-let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>fit(),120)});
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();fitStep()},120)});
 document.fonts?.addEventListener?.("loadingdone",()=>fit());
 (async()=>{loadState();try{await loadPack()}catch(e){console.error(e)}rDish=by("falatok")||R[0];route();if("serviceWorker" in navigator&&typeof CSOMAG==="undefined"&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});window.kesz=true})();
 </script></body></html>
