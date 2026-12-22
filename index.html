@@ -54,6 +54,28 @@ nav{display:flex;gap:2px}nav a{min-height:46px;padding:0 14px;font-weight:700;wh
 .fav{position:absolute;right:14px;top:14px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:#fffc;color:#17100d;--foc:#17100d}.fav[aria-pressed=true] .ic{fill:currentColor}
 .empty{padding:20px 0 60px;font-size:20px;font-weight:600}.empty .btn{margin-top:16px}.res .empty{padding-left:28px;grid-column:1/-1}
 
+/* fotó nélküli recept: hozzávalók nagy betűkkel */
+.nf{container-type:size;display:flex;flex-direction:column;justify-content:flex-end;background:var(--k);color:var(--c);overflow:hidden}
+.nf span{display:block;font:700 min(var(--w),var(--h),58cqw)/.86 Humane,Impact,sans-serif;text-transform:uppercase;white-space:nowrap;padding:.07em 0 0 7cqw}.nf:after{content:"";flex:0 0 5cqh}
+@container (max-width:120px){.nf span{font-size:min(var(--w),25cqh)}.nf span:nth-child(n+4){display:none}.nf:after{flex-basis:7cqh}}
+.nofood .ttl:not(.row){align-items:flex-start}.nofood .ttl.row{justify-content:flex-start;gap:.2em}
+.ht{width:66px;height:72px;border-radius:8px;background:var(--c);color:var(--k);display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden;font:700 25px/.9 Humane,Impact,sans-serif;white-space:nowrap;padding-top:4px}
+.sel{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;border:2px solid #ffe9c9;border-radius:999px;font-weight:600}.sel select{font:inherit;color:inherit;background:none;border:0;outline:0;min-height:44px;-webkit-appearance:none;appearance:none;max-width:240px}.sel option{color:#17100d}
+
+/* ── könyvespolc ── */
+.polc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));row-gap:44px;padding-top:14px}
+.polc button{width:100%;height:100%;display:grid;grid-template-rows:1fr auto;justify-items:start;-webkit-user-select:none;user-select:none}
+.polc img{width:min(212px,82%);align-self:end;margin-left:12px;border-radius:2px 5px 5px 2px;box-shadow:inset 0 0 0 1px #0002,10px 0 18px -6px #0009;transition:transform .2s}.polc button:hover img{transform:translateY(-8px)}
+.polc span{width:100%;border-top:16px solid #1f0409;padding:14px 20px 0 12px;line-height:1.35;min-height:158px}.polc b{display:block;font-size:21px;line-height:1.2}.polc em{display:block;font-style:normal;font-weight:700;margin-top:4px}
+.src{margin-top:10px;font-weight:600}
+
+/* ── pénteki külalak: sültkrumplis doboz csíkjai ── */
+.pentek{--awn:34px}
+.pentek .stage,.pentek>header{--st:calc(env(safe-area-inset-top,0px) + var(--awn))}
+.pentek:before{content:"";position:absolute;z-index:7;left:0;right:0;top:0;height:calc(var(--awn) + env(safe-area-inset-top,0px));background:repeating-linear-gradient(90deg,#d9261c 0 36px,#fff 36px 72px);-webkit-mask:radial-gradient(circle 18px at 18px calc(100% - 18px),#000 97%,#0000) 0 0/36px 100%,linear-gradient(#000 0 0) 0 0/100% calc(100% - 18px) no-repeat;mask:radial-gradient(circle 18px at 18px calc(100% - 18px),#000 97%,#0000) 0 0/36px 100%,linear-gradient(#000 0 0) 0 0/100% calc(100% - 18px) no-repeat;pointer-events:none}
+.pentek{position:relative}
+.pt{position:absolute;right:34px;bottom:calc(226px + var(--sb));width:132px;height:132px;border-radius:50%;background:#ffd21f;color:#b3140d;display:grid;align-content:center;justify-items:center;font:700 50px/.84 Humane,Impact,sans-serif;text-transform:uppercase;transform:rotate(9deg);padding-top:10px}
+
 /* ── aloldalak ── */
 .sub-page{padding:26px max(28px,calc(50vw - 640px)) calc(90px + var(--sb))}
 .pan h2{font-size:clamp(90px,13vw,170px);line-height:.82;margin-bottom:12px}.pan h3{font-size:26px;margin:44px 0 12px}.pan .sub{font-size:18px;max-width:60ch;margin-bottom:24px}
@@ -122,7 +144,7 @@ label:has(:checked)>span,label:has(:checked)>b{text-decoration:line-through;opac
 @media(min-width:1400px){.set{grid-template-columns:repeat(4,auto);gap:14px 30px}}
 @media(max-width:1100px){.ing{column-gap:24px}.ing b{flex-basis:66px}.band .nm{font-size:48px}}
 @media(max-width:1000px){
- header{gap:8px}nav{gap:0}nav a{padding:0 11px;font-size:16px}
+ header{gap:8px;padding-left:20px;padding-right:14px}nav{gap:0}nav a{padding:0 9px;font-size:15px}
  .poster .food{width:80vw;top:calc(86px + var(--st) + var(--ac,0px) + var(--th)*.74);height:calc(100% - 330px - var(--st) - var(--sb) - var(--ac,0px) - var(--th)*.74)}
  .det{display:block}.pic{position:relative;height:48vh;flex-direction:row}.pic .full{height:100%;width:calc(48vh*.80405)}.pic .ttl{margin:20px 24px}
 }
@@ -131,7 +153,8 @@ label:has(:checked)>span,label:has(:checked)>b{text-decoration:line-through;opac
  .prep{grid-template-columns:1fr;gap:16px;align-content:start}.prep h1{font-size:clamp(90px,24vw,220px)}
  .done{grid-template-columns:1fr;align-content:center}.done h1{font-size:min(40vh,60vw)}
 }
-@media(max-width:760px){header{flex-wrap:wrap}nav{overflow-x:auto;scrollbar-width:none;max-width:100%}.buy,.chk,.ing{columns:1}.cdock p{display:none}.dots button{width:36px}.dots{gap:0}.poster .ttl{top:calc(140px + var(--ac,0px))}.meta{bottom:210px;max-width:90%}}
+@media(max-width:860px){header .logo{font-size:52px}nav a{padding:0 7px;font-size:14.5px}}
+@media(max-width:760px){.pt{display:none}header{flex-wrap:wrap}nav{overflow-x:auto;scrollbar-width:none;max-width:100%}.buy,.chk,.ing{columns:1}.cdock p{display:none}.dots button{width:36px}.dots{gap:0}.poster .ttl{top:calc(140px + var(--ac,0px))}.meta{bottom:210px;max-width:90%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:.01ms!important}}
 .chk b:empty,.buy b:empty{display:none}
 </style></head>
@@ -143,7 +166,7 @@ const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const wait=ms=>new Promise(r=>setTimeout(r,calm?0:ms)),rnd=a=>a[Math.floor(Math.random()*a.length)];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const plain=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-let R=[],PUSKA=[],IMG={},HERO={};
+let R=[],PUSKA=[],IMG={},HERO={},KONYV=[],TOROLT={};
 const by=id=>R.find(r=>r.id===id);
 const mm=r=>r.m[0]===r.m[1]?""+r.m[0]:r.m[0]+"–"+r.m[1];
 const DISH={kosar:"Kosár",forma:"Sütőforma",muffin:"Muffinforma"};
@@ -151,7 +174,7 @@ const twoTemp=r=>Object.values(r.bake).find(b=>b.length>1);
 const deg=r=>{const b=twoTemp(r);return b?b.map(x=>x[0].replace("°","")).join(", majd "):""+r.t};
 const EGY=["","egy","kettő","három","négy","öt","hat","hét","nyolc","kilenc"],TIZ=["","tíz","húsz","harminc","negyven","ötven","hatvan","hetven","nyolcvan","kilencven"];
 const szam=n=>n>99||n<1?""+n:n%10===0?TIZ[n/10]:(n<10?"":n<20?"tizen":n<30?"huszon":TIZ[Math.floor(n/10)])+EGY[n%10];
-const I={search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',heart:'<path d="M12 20S4 15 4 9a4.500 4.500 0 0 1 8-2.700A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11Z"/>',back:'<path d="M15 5 8 12l7 7"/>',kosar:'<path d="M3 9h18l-2 10H5L3 9Zm5 0 2-5m6 5-2-5M9 13v3m6-3v3m-3-3v3"/>',forma:'<path d="M2 9h20M4 9l1.600 8.500A2 2 0 0 0 7.600 19h8.800a2 2 0 0 0 2-1.500L20 9"/>',next:'<path d="M5 12h14m-6-6 6 6-6 6"/>',leaf:'<path d="M5 19c0-9 5-14 15-14 0 10-5 15-13 14M5 19c2-5 5-8 9-9"/>',ok:'<path d="m5 12.500 4.500 4.500L19 7"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',list:'<path d="M4 6l1.500 1.500L8 5M4 13l1.500 1.500L8 12M4 20l1.500 1.500L8 19M12 7h8M12 14h8M12 20h8"/>',star:'<path d="m12 3 2.700 5.800 6.300.800-4.600 4.300 1.200 6.200L12 17l-5.600 3.100 1.200-6.200L3 9.600l6.300-.800L12 3Z"/>',fan:'<circle cx="12" cy="12" r="2"/><path d="M12 10c-3-2-3-7 1-7 3 0 3 4-1 7Zm2 2c2-3 7-3 7 1 0 3-4 3-7-1Zm-2 2c3 2 3 7-1 7-3 0-3-4 1-7Zm-2-2c-2 3-7 3-7-1 0-3 4-3 7 1Z"/>'};
+const I={le:'<path d="m6 9 6 6 6-6"/>',book:'<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Zm0 13a3 3 0 0 1 3-3h10"/>',muffin:'<path d="M5 11h14l-2 9H7L5 11Zm0 0a3 3 0 0 1 1-5 6 5 0 0 1 12 0 3 3 0 0 1 1 5m-9 3 .5 4m3.500-4-.5 4"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',heart:'<path d="M12 20S4 15 4 9a4.500 4.500 0 0 1 8-2.700A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11Z"/>',back:'<path d="M15 5 8 12l7 7"/>',kosar:'<path d="M3 9h18l-2 10H5L3 9Zm5 0 2-5m6 5-2-5M9 13v3m6-3v3m-3-3v3"/>',forma:'<path d="M2 9h20M4 9l1.600 8.500A2 2 0 0 0 7.600 19h8.800a2 2 0 0 0 2-1.500L20 9"/>',next:'<path d="M5 12h14m-6-6 6 6-6 6"/>',leaf:'<path d="M5 19c0-9 5-14 15-14 0 10-5 15-13 14M5 19c2-5 5-8 9-9"/>',ok:'<path d="m5 12.500 4.500 4.500L19 7"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',list:'<path d="M4 6l1.500 1.500L8 5M4 13l1.500 1.500L8 12M4 20l1.500 1.500L8 19M12 7h8M12 14h8M12 20h8"/>',star:'<path d="m12 3 2.700 5.800 6.300.800-4.600 4.300 1.200 6.200L12 17l-5.600 3.100 1.200-6.200L3 9.600l6.300-.800L12 3Z"/>',fan:'<circle cx="12" cy="12" r="2"/><path d="M12 10c-3-2-3-7 1-7 3 0 3 4-1 7Zm2 2c2-3 7-3 7 1 0 3-4 3-7-1Zm-2 2c3 2 3 7-1 7-3 0-3-4 1-7Zm-2-2c-2 3-7 3-7-1 0-3 4-3 7 1Z"/>'};
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 /* ── tárolás ── */
 const load=(k,d)=>{try{return JSON.parse(localStorage[k])??d}catch(e){return d}},save=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch(e){toast("Nem sikerült menteni, mert betelt a tárhely.")}};
@@ -161,41 +184,48 @@ const saveFav=()=>save("frydayFav",[...fav]),savePan=()=>save("frydayItthon",[..
 const db=()=>new Promise((ok,no)=>{const q=indexedDB.open("fryday",1);q.onupgradeneeded=()=>{q.result.createObjectStore("r",{keyPath:"id"});q.result.createObjectStore("i");q.result.createObjectStore("m")};q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
 const toBlob=d=>{const [h,b]=d.split(","),s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Blob([u],{type:h.slice(5,h.indexOf(";"))})};
 async function loadPack(){
- if(typeof CSOMAG!=="undefined"){R=CSOMAG.receptek;PUSKA=CSOMAG.puska;for(const k in CSOMAG.foto)IMG[k]=URL.createObjectURL(toBlob(CSOMAG.foto[k]));for(const k in CSOMAG.kivagott)HERO[k]=URL.createObjectURL(toBlob(CSOMAG.kivagott[k]));return}
+ if(typeof CSOMAG!=="undefined"){R=CSOMAG.receptek;PUSKA=CSOMAG.puska;KONYV=CSOMAG.konyvek||[];TOROLT=CSOMAG.torolt||{};for(const k in CSOMAG.foto)IMG[k]=URL.createObjectURL(toBlob(CSOMAG.foto[k]));for(const k in CSOMAG.kivagott)HERO[k]=URL.createObjectURL(toBlob(CSOMAG.kivagott[k]));return}
  const d=await db(),t=d.transaction(["r","i","m"]),all=(s,f)=>new Promise((ok,no)=>{const q=t.objectStore(s)[f]();q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
  const [r,ik,iv,mk,mv]=await Promise.all([all("r","getAll"),all("i","getAllKeys"),all("i","getAll"),all("m","getAllKeys"),all("m","getAll")]);
- d.close();R=r.sort((a,b)=>a.sor-b.sor);PUSKA=mv[mk.indexOf("puska")]||[];ik.forEach((k,i)=>{const [id,f]=k.split(":");(f==="h"?HERO:IMG)[id]=URL.createObjectURL(iv[i])})}
+ d.close();R=r.sort((a,b)=>a.sor-b.sor);PUSKA=mv[mk.indexOf("puska")]||[];KONYV=mv[mk.indexOf("konyvek")]||[];TOROLT=mv[mk.indexOf("torolt")]||{};ik.forEach((k,i)=>{const [id,f]=k.split(":");(f==="h"?HERO:IMG)[id]=URL.createObjectURL(iv[i])})}
 async function importPack(file){
  let p;try{p=JSON.parse(await file.text())}catch(e){throw Error("Ez a fájl nem olvasható. A FRYday-receptek.json fájlt válaszd.")}
  if(p.app==="fryday-mentes")throw Error("Ez egy mentés, nem receptcsomag. A Napló oldalon tudod visszatölteni.");
  if(p.app!=="fryday-receptek"||!Array.isArray(p.receptek))throw Error("Ez nem FRYday receptcsomag. A FRYday-receptek.json fájlt válaszd.");
  const blobs=[];for(const k in p.foto)blobs.push([k+":f",toBlob(p.foto[k])]);for(const k in p.kivagott)blobs.push([k+":h",toBlob(p.kivagott[k])]);
- const d=await db(),t=d.transaction(["r","i","m"],"readwrite");p.receptek.forEach(r=>t.objectStore("r").put(r));blobs.forEach(([k,b])=>t.objectStore("i").put(b,k));if(p.puska)t.objectStore("m").put(p.puska,"puska");
+ const d=await db(),t=d.transaction(["r","i","m"],"readwrite");p.receptek.forEach(r=>t.objectStore("r").put(r));blobs.forEach(([k,b])=>t.objectStore("i").put(b,k));["puska","konyvek","torolt"].forEach(k=>p[k]&&t.objectStore("m").put(p[k],k));for(const k in p.torolt){t.objectStore("r").delete(k);t.objectStore("i").delete(k+":f");t.objectStore("i").delete(k+":h")}
  await new Promise((ok,no)=>{t.oncomplete=ok;t.onerror=t.onabort=()=>no(Error("Nem fért el a csomag az eszközön. Szabadíts fel helyet, és próbáld újra."))});d.close();
- navigator.storage?.persist?.();await loadPack();return p.receptek.length}
+ navigator.storage?.persist?.();await loadPack();atvisz();return p.receptek.length}
+/* ha egy recept kikerült a csomagból, a kedvenc, a napló és a lista az utódjához kerül */
+function atvisz(){let v=false;for(const k in TOROLT){const u=TOROLT[k];if(fav.delete(k)){fav.add(u);v=true}if(k in shop.r){shop.r[u]??=shop.r[k];delete shop.r[k];v=true}log.forEach(e=>{if(e.id===k){e.id=u;v=true}});if(cookAt?.id===k){cookAt=null;v=true}}if(v){saveFav();saveShop();saveLog();saveCook()}}
 /* ── állapot és nézetek ── */
-const V={rec:["","Receptek"],fav:["kedvencek","Kedvencek"],home:["itthon","Mi van itthon?"],shop:["bevasarlas","Bevásárlás"],log:["naplo","Napló"],puska:["puskatabla","Puskatábla"]};
-let view="",rDish=null,open=null,mul=1,F={q:"",cat:"",dish:"",veg:false},scrolls={};
+const V={rec:["","Receptek"],polc:["konyvespolc","Könyvespolc"],fav:["kedvencek","Kedvencek"],home:["itthon","Mi van itthon?"],shop:["bevasarlas","Bevásárlás"],log:["naplo","Napló"],puska:["puskatabla","Puskatábla"]};
+let view="",rDish=null,open=null,mul=1,NF={q:"",cat:"",dish:"",veg:false,book:""},F={...NF},listara=false;
+const konyv=id=>KONYV.find(k=>k.id===id),pentek=()=>window.PENTEK??new Date().getDay()===5;
 const nav=()=>`<nav aria-label="Fő menü">${Object.entries(V).map(([k,v])=>`<a href="#/${v[0]}" ${view===k?'aria-current="page"':""}>${v[1]}</a>`).join("")}</nav>`;
 const head=()=>`<header><a class="logo" href="#/" aria-label="FRYday, kezdőlap">FRYDAY</a>${nav()}</header>`;
-const full=(r,a="")=>`<img class="full" src="${IMG[r.id]||""}" alt="${a}" draggable="false" decoding="async">`,food=r=>`<img class="food f-${r.id}" src="${HERO[r.id]||IMG[r.id]||""}" alt="" draggable="false">`;
+/* fotó nélküli recept: a fő hozzávalók nagy betűkkel */
+const foSor=r=>{const l=r.k.slice(0,5);return `<span class="full nf" style="${ck(r)};--h:${(82/l.length).toFixed(1)}cqh;--w:${(330/Math.max(...l.map(x=>x.length))).toFixed(1)}cqw" aria-hidden="true">${l.map(x=>`<span>${x}</span>`).join("")}</span>`};
+const full=(r,a="")=>!IMG[r.id]?foSor(r):`<img class="full" src="${IMG[r.id]||""}" alt="${a}" draggable="false" decoding="async">`,food=r=>!HERO[r.id]&&!IMG[r.id]?"":`<img class="food f-${r.id}" src="${HERO[r.id]||IMG[r.id]||""}" alt="" draggable="false">`;
 const ck=r=>`--c:${r.look[0]};--k:${r.look[1]}`;
 const ttl=r=>`<div class="ttl" aria-hidden="true"><span>${r.look[2]}</span><span>${r.look[3]}</span></div>`;
 const heart=r=>`<button class="fav" data-fav="${r.id}" aria-pressed="${fav.has(r.id)}" aria-label="Kedvenc: ${r.s}">${ic("heart")}</button>`;
 const band=r=>`<div class="cell"><a class="band" href="#/recept/${r.id}" style="${ck(r)}">${full(r)}<span class="nm">${r.s}</span><span class="no">${r.t}°</span><span class="no">${mm(r)}<small>perc</small></span></a>${heart(r)}</div>`;
-const isF=()=>F.q||F.cat||F.dish||F.veg;
-function list(){const q=plain(F.q.trim());return R.filter(r=>(!F.cat||r.c===F.cat)&&(!F.dish||r.d===F.dish)&&(!F.veg||r.v)&&(!q||plain(r.n+" "+r.s+" "+r.i.map(x=>x[2]).join(" ")).includes(q)))}
-const fil=()=>{const b=(k,v,l,i="")=>`<button data-f="${k}" data-v="${v}" aria-pressed="${k==="veg"?F.veg:F[k]===v}">${i}${l}</button>`;return `<div class="fil"><label class="find">${ic("search")}<span class="vh">Keresés</span><input type="search" placeholder="Étel vagy hozzávaló" value="${esc(F.q)}" enterkeyhint="search" autocomplete="off"></label><div class="fb" role="group" aria-label="Szűrők">${b("cat","falat","Falatok")}${b("cat","fo","Főételek")}${b("cat","edes","Édesség")}${b("veg","1","Húsmentes",ic("leaf"))}${b("dish","kosar","Kosár",ic("kosar"))}${b("dish","forma","Sütőforma",ic("forma"))}</div></div>`};
+function list(){const q=plain(F.q.trim());return R.filter(r=>(!F.cat||r.c===F.cat)&&(!F.dish||r.d===F.dish)&&(!F.veg||r.v)&&(!F.book||r.b===F.book)&&(!q||plain(r.n+" "+r.s+" "+r.i.map(x=>x[2]).join(" ")).includes(q)))}
+const fil=()=>{const b=(k,v,l,i="")=>`<button data-f="${k}" data-v="${v}" aria-pressed="${k==="veg"?F.veg:F[k]===v}">${i}${l}</button>`;return `<div class="fil"><label class="find">${ic("search")}<span class="vh">Keresés</span><input type="search" placeholder="Étel vagy hozzávaló" value="${esc(F.q)}" enterkeyhint="search" autocomplete="off"></label>${KONYV.length?`<label class="sel">${ic("book")}<span class="vh">Könyv</span><select data-sel="book"><option value="">Minden könyv</option>${KONYV.map(k=>`<option value="${k.id}" ${F.book===k.id?"selected":""}>${k.r}</option>`).join("")}</select>${ic("le")}</label>`:""}<div class="fb" role="group" aria-label="Szűrők">${b("cat","falat","Falatok")}${b("cat","fo","Főételek")}${b("cat","edes","Édesség")}${b("veg","1","Húsmentes",ic("leaf"))}${b("dish","kosar","Kosár",ic("kosar"))}${b("dish","forma","Sütőforma",ic("forma"))}${b("dish","muffin","Muffinforma",ic("muffin"))}</div></div>`};
+const allTtl=()=>konyv(F.book)?.n||"Mind a "+szam(R.length);
+const frissit=()=>{$(".res").innerHTML=resHtml();$(".all h2").textContent=allTtl()};
 const resHtml=()=>{const l=list();return l.length?l.map(band).join(""):`<div class="empty"><p>Ezekkel a szűrőkkel nincs recept.</p><button class="btn" data-clear>Szűrők törlése</button></div>`};
-const poster=r=>`<div class="poster" style="${ck(r)}">${ttl(r)}${food(r)}<div class="meta"><h1>${r.n}</h1><p><b>${r.t}°</b><b>${mm(r)} perc</b><span>${DISH[r.d]}, ${r.f?"nagy":"kis"} ventilátor</span></p></div><a class="btn see" href="#/recept/${r.id}">Recept ${ic("next")}</a></div>`;
+const poster=r=>`<div class="poster${food(r)?"":" nofood"}" style="${ck(r)}">${ttl(r)}${food(r)}<div class="meta"><h1>${r.n}</h1><p><b>${r.t}°</b><b>${mm(r)} perc</b><span>${DISH[r.d]}, ${r.f?"nagy":"kis"} ventilátor</span></p></div><a class="btn see" href="#/recept/${r.id}">Recept ${ic("next")}</a>${pentek()?`<p class="pt" aria-label="Péntek van!"><span>Péntek</span><span>van!</span></p>`:""}</div>`;
 const VIEWS={
- rec:()=>`<div class="stage">${poster(rDish)}${head()}<div class="dock"><div class="thumbs" role="group" aria-label="Ételek">${R.map(r=>`<button data-pick="${r.id}" aria-label="${r.s}">${food(r)}</button>`).join("")}</div><button class="btn bite" data-bite>Harapj egyet!</button></div></div><section class="all"><h2>Mind a ${szam(R.length)}</h2>${fil()}<div class="res">${resHtml()}</div></section>`,
+ rec:()=>`<div class="stage">${poster(rDish)}${head()}<div class="dock"><div class="thumbs" role="group" aria-label="Ételek">${R.map(r=>`<button data-pick="${r.id}" aria-label="${r.s}">${food(r)||`<span class="ht" style="${ck(r)}"><span>${r.look[2]}</span><span>${r.look[3]}</span></span>`}</button>`).join("")}</div><button class="btn bite" data-bite>Harapj egyet!</button></div></div><section class="all"><h2>${allTtl()}</h2>${fil()}<div class="res">${resHtml()}</div></section>`,
+ polc:()=>`<section class="pan"><h2>Könyvespolc</h2>${KONYV.length?`<p class="sub">Koppints egy könyvre, és csak az ő receptjeit látod. A listában tovább szűrhetsz, például csak a húsmentesekre.</p><ul class="polc">${KONYV.map(k=>`<li><button data-book="${k.id}"><img src="${k.kep}" alt="" draggable="false"><span><b>${k.n}</b>${k.a}<em>${R.filter(r=>r.b===k.id).length} recept</em></span></button></li>`).join("")}</ul>`:`<div class="empty"><p>A könyvekhez az új receptcsomag kell. Töltsd be a Napló oldalon, az „Új receptcsomag betöltése” gombbal.</p><a class="btn" href="#/naplo">Napló megnyitása</a></div>`}</section>`,
  fav:()=>{const l=R.filter(r=>fav.has(r.id));return `<section class="pan"><h2>Kedvencek</h2>${l.length?"":`<div class="empty"><p>Még nincs kedvenced. Koppints a szívre egy recepten, és itt találod meg.</p><a class="btn" href="#/">Receptek megnyitása</a></div>`}</section>${l.length?`<div class="res">${l.map(band).join("")}</div>`:""}`},
  home:()=>{const ks=[...new Set(R.flatMap(r=>r.k))].sort((a,b)=>a.localeCompare(b,"hu")),m=R.map(r=>({r,miss:r.k.filter(k=>!pantry.has(k))})).sort((a,b)=>a.miss.length-b.miss.length||b.r.k.length-a.r.k.length).filter(o=>o.miss.length<o.r.k.length);
   return `<section class="pan"><h2>Mi van itthon?</h2><p class="sub">Jelöld be, mi van otthon. Elöl az a recept áll, amelyikhez a legkevesebb hiányzik.</p><div class="chips">${ks.map(k=>`<button data-k="${k}" aria-pressed="${pantry.has(k)}">${k}</button>`).join("")}</div><div class="have">${m.map(o=>`<a href="#/recept/${o.r.id}">${full(o.r)}<span><b>${o.r.s}</b>${o.miss.length?"Még kell: "+o.miss.join(", "):"Minden fő hozzávaló megvan"}</span></a>`).join("")}</div></section>`},
  puska:()=>`<section class="pan"><h2>Puskatábla</h2><p class="sub">Kiindulási értékek a Philips HD9876 kézikönyvéből.</p><div class="scroll"><table><thead><tr><th>Étel</th><th>Mennyiség</th><th>Hőfok</th><th>Idő</th><th>Ventilátor</th></tr></thead><tbody>${PUSKA.map(p=>`<tr><td>${p[0]}</td><td>${p[1]}</td><td>${p[2]}</td><td>${p[3]}</td><td>${p[4]?"nagy":"kis"}</td></tr>`).join("")}</tbody></table></div></section>`,
  shop:()=>shopHtml(),log:()=>logHtml()};
-function draw(){const el=$("#app");el.className="v-"+view;
+function draw(){const el=$("#app");el.className="v-"+view+(pentek()?" pentek":"");
  if(!R.length){el.innerHTML=startHtml();return}
  el.innerHTML=view==="rec"?VIEWS.rec():head()+`<div class="sub-page">${VIEWS[view]()}</div>`;
  if(view==="rec"){fit();document.fonts?.load("700 20px Humane").then(()=>fit());mark(1);drag($(".stage"))}}
@@ -228,13 +258,13 @@ async function backup(){const f=new File([JSON.stringify({app:"fryday-mentes",v:
  const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);toast("A mentés a Letöltések mappába került.")}
 async function restore(file){let b;try{b=JSON.parse(await file.text())}catch(e){}if(b?.app!=="fryday-mentes")return toast("Ez nem FRYday mentés. A FRYday-mentes kezdetű fájlt válaszd.");
  (b.fav||[]).forEach(x=>fav.add(x));(b.pantry||[]).forEach(x=>pantry.add(x));const have=new Set(log.map(e=>e.k));(b.log||[]).forEach(e=>have.has(e.k)||log.push(e));shop.r={...b.shop?.r,...shop.r};shop.own=[...new Set([...shop.own,...(b.shop?.own||[])])];
- saveFav();savePan();saveShop();saveLog();redraw();toast("Visszatöltve. Ami már itt volt, az is megmaradt.")}
+ atvisz();saveFav();savePan();saveShop();saveLog();redraw();toast("Visszatöltve. Ami már itt volt, az is megmaradt.")}
 /* ── első indítás az üres appban ── */
 const startHtml=()=>{const ios=navigator.standalone===false&&navigator.maxTouchPoints>1;return `<div class="start"><p class="big" aria-hidden="true">FRYDAY</p><div><h1>${ios?"Tedd az appot a főképernyőre":"Töltsd be a recepteket"}</h1>${ios?`<ol><li>Koppints a Safari Megosztás gombjára.</li><li>Válaszd a „Főképernyőhöz adás” lehetőséget.</li><li>Nyisd meg a FRYdayt az új ikonról, és ott töltsd be a recepteket.</li></ol><p>A Safariban betöltött receptek nem kerülnek át az ikonról indított appba.</p>`:`<p>Az app még üres. Válaszd ki a FRYday-receptek.json fájlt, és onnantól internet nélkül is minden itt lesz.</p>`}<label class="btn${ios?" line":""}">${ios?"Betöltés mégis itt, Safariban":"Receptcsomag kiválasztása"}<input class="vh" type="file" data-file="pack"></label></div></div>`};
 /* ── óriáscím, harapás ── */
 const ACC=/[ÁÉÍÓÖŐÚÜŰ]/;
 function fit(root=document){$$(".ttl",root).forEach(t=>{const W=t.clientWidth,p=t.parentElement,H=p.clientHeight;if(!W)return;const sp=$$("span",t);t.classList.remove("row");t.style.fontSize="200px";const ws=sp.map(s=>s.getBoundingClientRect().width),wr=ws[0]+ws[1]+40,wm=Math.max(...ws),pic=!!t.closest(".pic"),a2=ACC.test(sp[1].textContent);let row,f;
- if(pic){const h=t.clientHeight,fr=Math.min(200*W/wr,h/(ACC.test(t.textContent)?1.22:.98)),fs=Math.min(200*W/wm,h/(a2?1.93:1.7));row=fr>fs;f=Math.max(fr,fs)}else{row=W>H*1.15;f=Math.min(200*W/(row?wr:wm),row?H*.62:H*.3)}
+ if(p.classList.contains("nofood")){const h=H-(innerWidth<=760?410:330),ac=ACC.test(t.textContent);row=W>H*1.15;f=Math.min(200*W/(row?wr:wm),h/(row?(ac?1.12:.9):(ac?1.95:1.72)))}else if(pic){const h=t.clientHeight,fr=Math.min(200*W/wr,h/(ACC.test(t.textContent)?1.22:.98)),fs=Math.min(200*W/wm,h/(a2?1.93:1.7));row=fr>fs;f=Math.max(fr,fs)}else{row=W>H*1.15;f=Math.min(200*W/(row?wr:wm),row?H*.62:H*.3)}
  t.classList.toggle("row",row);sp[1].style.marginTop=row?"":a2?".06em":"-.09em";t.style.fontSize=f+"px";p.style.setProperty("--th",t.offsetHeight+"px");p.style.setProperty("--ac",ACC.test(row?t.textContent:sp[0].textContent)?f*.13+"px":"0px")})}
 function biteEdge(x,H,seed){let p=`M0 0H${x}`,y=0,i=seed,lx=x,ly=0;while(y<H){const h=170+((i*73)%90),d=70+((i*41)%60),n=5;for(let k=1;k<=n;k++){const a=Math.PI*k/n,px=x-(.4+.6*Math.sin(a))*d,py=y+h*k/n,c=(Math.hypot(px-lx,py-ly)*.6).toFixed(1);lx=px;ly=py;p+=`A${c} ${c} 0 0 0 ${px.toFixed(1)} ${py.toFixed(1)}`}y+=h;i++}return p+`V${H+400}H0Z`}
 async function eat(old,n,ms,box){const W=box.clientWidth,H=box.clientHeight,c=getComputedStyle(old).backgroundColor;for(let k=1;k<=n;k++){if(!old.isConnected)return;const x=W*(1-k/(n-.4));old.style.clipPath=`path("${biteEdge(Math.max(x,-200),H,k*7)}")`;old.animate([{transform:"translateX(9px) rotate(.25deg)"},{transform:"none"}],{duration:Math.min(130,ms),easing:"ease-out"});crumbs(box,Math.max(x,0),H,c);await wait(k===n?ms*.6:ms)}}
@@ -248,12 +278,16 @@ function drag(el){let p=null;el.addEventListener("pointerdown",e=>{p=e.target.cl
 const ingHtml=(r,m)=>r.i.map(x=>`<li><b>${x[0]===""?"ízlés szerint":fmt(x[0],m)+" "+x[1]}</b><span>${x[2]}</span></li>`).join("");
 const mulHtml=()=>`<div class="mul" role="group" aria-label="Adag">${[1,1.5,2].map(m=>`<button data-mul="${m}" aria-pressed="${mul===m}">${m===1?"Eredeti adag":m===1.5?"Másfélszeres":"Dupla"}</button>`).join("")}</div>`;
 const BIG="Nagyobb adagnál ne lépd túl a kosár MAX jelzését. Ha nem fér el egy rétegben, süsd két körben.";
+/* mit mond a géphez a kézikönyv: program, mennyiség, hány körben */
+const gepSor=r=>{const g=r.g,s=g&&PUSKA[g[1]];if(!s)return null;const m=s[1].match(/(\d+) (db|g)$/);return {s,max:m?+m[1]:0,e:m?.[2],db:g[2]}};
+const nagyTxt=r=>{const g=gepSor(r);if(g?.max&&g.db){const x=g.db*mul;return x>g.max?`Ez az adag kb. ${fmt(x)} ${g.e}, a kézikönyv szerint egyszerre legfeljebb ${g.max} ${g.e} süthető. Süsd ${szam(Math.ceil(x/g.max)).replace("kettő","két")} körben.`:""}return mul>1?BIG:""};
+const gepHtml=r=>{const g=gepSor(r);return r.g?`<p class="note gep"><b>A te gépeden</b>${g?`A kézikönyvben: ${g.s[0]}, ${g.s[1]}, ${g.s[2]}, ${g.s[3]}. `:""}${r.g[0]?`Van hozzá Auto-Cook program is: ${r.g[0]}. Az maga állítja a hőfokot és az időt, ezért eltérhet a recepttől.`:""}</p>`:""};
 const cookLabel=r=>cookAt?.id===r.id&&cookAt.i>0?"Sütés folytatása":"Sütés indítása";
 function showDet(id){$(".det")?.remove();const r=by(id),e=last(id),d=document.createElement("article");if(open!==id)mul=cookAt?.id===id?cookAt.m:shop.r[id]||1;open=id;d.className="det";d.setAttribute("aria-label",r.n);d.style.cssText=ck(r);
- d.innerHTML=`<div class="pic">${ttl(r)}${full(r)}</div><div class="txt"><div class="top"><a href="#/${V[view][0]}" data-close>${ic("back")}Vissza</a><button data-fav="${id}" aria-pressed="${fav.has(id)}">${ic("heart")}Kedvenc</button></div><h1>${r.n}</h1><dl class="set"><div><dt>Hőfok</dt><dd>${deg(r)} °C</dd></div><div><dt>Sütés</dt><dd>${mm(r)} perc</dd></div><div><dt>Ventilátor</dt><dd>${r.f?"Nagy":"Kis"}</dd></div><div><dt>Miben</dt><dd>${DISH[r.d]}</dd></div></dl>
+ d.innerHTML=`<div class="pic">${ttl(r)}${full(r)}</div><div class="txt"><div class="top"><a href="#/${V[view][0]}" data-close>${ic("back")}Vissza</a><button data-fav="${id}" aria-pressed="${fav.has(id)}">${ic("heart")}Kedvenc</button></div><h1>${r.n}</h1>${konyv(r.b)?`<p class="src">${konyv(r.b).n}, ${konyv(r.b).a}</p>`:""}<dl class="set"><div><dt>Hőfok</dt><dd>${deg(r)} °C</dd></div><div><dt>Sütés</dt><dd>${mm(r)} perc</dd></div><div><dt>Ventilátor</dt><dd>${r.f?"Nagy":"Kis"}</dd></div><div><dt>Miben</dt><dd>${DISH[r.d]}</dd></div></dl>
  <div class="acts"><a class="btn go" href="#/sutes/${id}">${cookLabel(r)} ${ic("next")}</a><button class="btn line" data-shop="${id}" aria-pressed="${id in shop.r}">${shopLabel(id)}</button></div>
  ${e?`<p class="note"><b>Legutóbb, ${nap(e.d)}</b>${e.p?`${e.p} perc. `:""}${e.s?stars(e.s):""}${e.t?`<br>${esc(e.t)}`:""}</p>`:""}
- <h2>Hozzávalók</h2>${mulHtml()}<ul class="ing">${ingHtml(r,mul)}</ul><p class="note big" ${mul>1?"":"hidden"}>${BIG}</p><h2>Elkészítés</h2><ol class="steps">${r.l.map(x=>`<li><span>${x}</span></li>`).join("")}</ol>${r.warn?`<p class="note"><b>Figyelj erre</b>${r.warn}</p>`:""}${r.tip?`<p class="note"><b>Tipp</b>${r.tip}</p>`:""}</div>`;
+ <h2>Hozzávalók</h2>${mulHtml()}<ul class="ing">${ingHtml(r,mul)}</ul><p class="note big" ${nagyTxt(r)?"":"hidden"}>${nagyTxt(r)}</p><h2>Elkészítés</h2><ol class="steps">${r.l.map(x=>`<li><span>${x}</span></li>`).join("")}</ol>${gepHtml(r)}${r.warn?`<p class="note"><b>Figyelj erre</b>${r.warn}</p>`:""}${r.tip?`<p class="note"><b>Tipp</b>${r.tip}</p>`:""}</div>`;
  $("#over").append(d);$("#app").inert=true;document.body.style.overflow="hidden";fit(d);document.fonts?.load("700 20px Humane").then(()=>fit(d));$("[data-close]",d).focus({preventScroll:true})}
 const shopLabel=id=>id in shop.r?`${ic("ok")}A listán van`:`${ic("list")}Bevásárlólistára`;
 function closeDet(){if(!open)return;const id=open;open=null;$(".det")?.remove();$("#app").inert=false;document.body.style.overflow="";$(`#app a[href="#/recept/${id}"]`)?.focus({preventScroll:true})}
@@ -261,11 +295,12 @@ function closeDet(){if(!open)return;const id=open;open=null;$(".det")?.remove();
 let ck_=null,lock=null;
 const wake=async()=>{try{if(ck_&&document.visibilityState==="visible")lock=await navigator.wakeLock?.request("screen")}catch(e){}};
 document.addEventListener("visibilitychange",wake);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&R.length&&!open&&!biting&&$("#app").classList.contains("pentek")!==pentek())redraw()});
 const setHtml=r=>`${deg(r)} °C, ${mm(r)} perc, ${r.f?"nagy":"kis"} ventilátor, ${DISH[r.d].toLowerCase()}`;
 function pageHtml(r,i){const n=r.l.length,inv=i%2,L=r.look,st=`--c:${L[inv?1:0]};--k:${L[inv?0:1]}`,top=`<div class="ctop"><a href="#/recept/${r.id}">${ic("x")}Kilépés</a><div class="dots" role="group" aria-label="Lépések">${Array.from({length:n+2},(_,k)=>`<button data-to="${k}" ${k===i?'aria-current="step"':""} aria-label="${k===0?"Hozzávalók":k>n?"Kész":k+". lépés"}">${k===0?ic("list"):k>n?ic("ok"):k}</button>`).join("")}</div></div>`;let b;
- if(i===0)b=`<div class="prep"><h1>Készítsd elő</h1><div>${mulHtml()}<p class="cbig" ${mul>1?"":"hidden"}>${BIG}</p><ul class="chk">${chkHtml(r)}</ul></div></div>`;
+ if(i===0)b=`<div class="prep"><h1>Készítsd elő</h1><div>${mulHtml()}<p class="cbig" ${nagyTxt(r)?"":"hidden"}>${nagyTxt(r)}</p><ul class="chk">${chkHtml(r)}</ul></div></div>`;
  else if(i<=n){const u=[...r.use[i-1]||[]].sort((a,b)=>(r.i[a][0]==="")-(r.i[b][0]==="")),bk=r.bake[i-1],e=last(r.id),sets=bk&&(bk.length?bk:[[r.t+"°",mm(r)+" perc"]]);
-  b=`<div class="stp"><div class="num" aria-hidden="true">${i}</div><div class="say"><h1><span class="vh">${i}. lépés: </span>${r.l[i-1]}</h1>${u.length?`<ul class="use">${u.map(k=>{const x=r.i[k];return `<li>${x[0]===""?"":`<b>${fmt(x[0],mul)} ${x[1]}</b>`}<span>${x[2]}</span></li>`}).join("")}</ul>`:""}${sets?`<div class="oven">${sets.map((s,k)=>`<p>${k?"<i>majd</i>":""}<b>${s[0]}</b><b>${s[1]}</b></p>`).join("")}<div><span>${ic("fan")}${r.f?"Nagy":"Kis"} ventilátor</span><span>${ic(r.d==="kosar"?"kosar":"forma")}${DISH[r.d]}</span>${e?.p&&!bk.length?`<span class="was">Legutóbb ${e.p} perc volt</span>`:""}</div></div>`:""}</div></div>`}
+  b=`<div class="stp"><div class="num" aria-hidden="true">${i}</div><div class="say"><h1><span class="vh">${i}. lépés: </span>${r.l[i-1]}</h1>${u.length?`<ul class="use">${u.map(k=>{const x=r.i[k];return `<li>${x[0]===""?"":`<b>${fmt(x[0],mul)} ${x[1]}</b>`}<span>${x[2]}</span></li>`}).join("")}</ul>`:""}${sets?`<div class="oven">${sets.map((s,k)=>`<p>${k?"<i>majd</i>":""}<b>${s[0]}</b><b>${s[1]}</b></p>`).join("")}<div><span>${ic("fan")}${r.f?"Nagy":"Kis"} ventilátor</span><span>${ic(r.d)}${DISH[r.d]}</span>${e?.p&&!bk.length?`<span class="was">Legutóbb ${e.p} perc volt</span>`:""}</div></div>`:""}</div></div>`}
  else b=`<div class="done"><h1>Kész!</h1><form data-form="log"><p>${r.s} a naplóba, ha szeretnéd:</p><fieldset class="rate"><legend class="vh">Csillag</legend>${[1,2,3,4,5].map(k=>`<label><input class="vh" type="radio" name="s" value="${k}"><span class="vh">${k} csillag</span>${ic("star")}</label>`).join("")}</fieldset><div class="time"><span id="tl">Ennyi ideig sült</span><button type="button" data-min="-1" aria-label="Egy perccel kevesebb">−</button><output aria-labelledby="tl">${last(r.id)?.p||r.m[1]}</output><button type="button" data-min="1" aria-label="Egy perccel több">+</button><span>perc</span></div><label class="nt">Jegyzet<textarea name="t" rows="2" maxlength="400" placeholder="Például: nálam 2 perccel kevesebb kell"></textarea></label><button class="btn">Mentés a naplóba</button></form></div>`;
  return `<section class="pg" style="${st}">${top}${b}</section>`}
 const chkHtml=r=>r.i.map((x,k)=>`<li><label><input type="checkbox" data-got="${k}" ${ck_?.got.has(k)?"checked":""}><b>${x[0]===""?"":fmt(x[0],mul)+" "+x[1]}</b><span>${x[2]}</span></label></li>`).join("");
@@ -278,14 +313,15 @@ const fitStep=()=>{const g=$(".cook .pg"),h=g&&$(".say h1",g);if(!h)return;g.cla
 async function toStep(i){if(!ck_)return;const {r}=ck_,n=r.l.length;if(i<0||i>n+1||i===ck_.i)return;const fwd=i>ck_.i,par=(i-ck_.i)%2,box=$(".cook .pages");ck_.i=i;keepCook();const olds=$$(".pg",box),old=olds.pop();olds.forEach(x=>x.remove());old.inert=true;box.insertAdjacentHTML("afterbegin",pageHtml(r,i));fitStep();dockState();$(".cook>[aria-live]").textContent=i===0?"Hozzávalók":i>n?"Kész":`${i}. lépés: ${r.l[i-1]}`;
  if(fwd&&par&&!calm){old.style.zIndex=2;await eat(old,3,110,box)}old.remove()}
 function closeCook(){if(!ck_)return;const {r,i}=ck_;if(i===0&&!ck_.got.size&&cookAt?.id===r.id){cookAt=null;saveCook()}ck_=null;lock?.release?.();lock=null;$(".cook")?.remove();const d=$(".det");if(d){d.inert=false;const go=$(".go",d);if(go){go.innerHTML=cookLabel(r)+" "+ic("next");go.focus({preventScroll:true})}syncMul()}}
-function syncMul(){const r=by(open),d=$(".det");if(r&&d){$(".ing",d).innerHTML=ingHtml(r,mul);$(".note.big",d).hidden=mul===1}$$("[data-mul]").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.mul===mul));const c=$(".cook .chk");if(c){c.innerHTML=chkHtml(ck_.r);$(".cbig").hidden=mul===1}}
+function syncMul(){const r=by(open),d=$(".det");if(r&&d){$(".ing",d).innerHTML=ingHtml(r,mul);nagy($(".note.big",d),r)}$$("[data-mul]").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.mul===mul));const c=$(".cook .chk");if(c){c.innerHTML=chkHtml(ck_.r);nagy($(".cbig"),ck_.r)}}
+function nagy(e,r){e.textContent=nagyTxt(r);e.hidden=!e.textContent}
 /* ── útvonal ── */
 function route(){const p=decodeURI(location.hash.replace(/^#\/?/,"")).split("/"),r=by(p[1]);
  if(!view){view=(!["recept","sutes"].includes(p[0])&&Object.keys(V).find(k=>V[k][0]===p[0]))||"rec";draw()}
  if(!R.length)return;
  if(p[0]==="recept"&&r){closeCook();if(open!==r.id)showDet(r.id)}
  else if(p[0]==="sutes"&&r){if(open!==r.id)showDet(r.id);showCook(r.id)}
- else{closeCook();const was=open;closeDet();const v=Object.keys(V).find(k=>V[k][0]===p[0])||"rec";if(v!==view){view=v;draw();scrollTo(0,0)}else if(was&&v!=="rec")redraw();else if(!was)scrollTo({top:0,behavior:calm?"auto":"smooth"});if(was&&v==="rec")$$("#app [data-fav]").forEach(x=>x.setAttribute("aria-pressed",fav.has(x.dataset.fav)))}}
+ else{closeCook();const was=open;closeDet();const v=Object.keys(V).find(k=>V[k][0]===p[0])||"rec";if(v!==view){view=v;draw();if(listara&&v==="rec")$(".all").scrollIntoView();else scrollTo(0,0);listara=false}else if(was&&v!=="rec")redraw();else if(!was)scrollTo({top:0,behavior:calm?"auto":"smooth"});if(was&&v==="rec")$$("#app [data-fav]").forEach(x=>x.setAttribute("aria-pressed",fav.has(x.dataset.fav)))}}
 addEventListener("hashchange",route);
 /* ── üzenet ── */
 let tt;function toast(m,undo){const t=$("#toast");t.innerHTML=`<span>${esc(m)}</span>${undo?`<button>Visszavonás</button>`:""}`;t.className="on";if(undo)$("button",t).onclick=()=>{undo();t.className=""};clearTimeout(tt);tt=setTimeout(()=>t.className="",undo?8e3:4500)}
@@ -299,8 +335,9 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
  if(d.fav){fav.has(d.fav)?fav.delete(d.fav):fav.add(d.fav);saveFav();$$(`[data-fav="${d.fav}"]`).forEach(x=>x.setAttribute("aria-pressed",fav.has(d.fav)));if(view==="fav"&&!open)redraw();return}
  if(d.pick)return bite(by(d.pick));
  if(has("bite")){const l=list();return bite(rnd((l.filter(r=>r!==rDish).length?l:R).filter(r=>r!==rDish)))}
- if(d.f){const k=d.f;if(k==="veg")F.veg=!F.veg;else F[k]=F[k]===d.v?"":d.v;$$("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="veg"?F.veg:F[x.dataset.f]===x.dataset.v));$(".res").innerHTML=resHtml();return}
- if(has("clear")){F={q:"",cat:"",dish:"",veg:false};return redraw()}
+ if(d.f){const k=d.f;if(k==="veg")F.veg=!F.veg;else F[k]=F[k]===d.v?"":d.v;$$("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="veg"?F.veg:F[x.dataset.f]===x.dataset.v));return frissit()}
+ if(d.book){F={...NF,book:d.book};listara=true;location.hash="#/";return}
+ if(has("clear")){F={...NF};return redraw()}
  if(d.k){pantry.has(d.k)?pantry.delete(d.k):pantry.add(d.k);savePan();redraw();return $(`[data-k="${d.k}"]`)?.focus({preventScroll:true})}
  if(d.mul){mul=+d.mul;if(open in shop.r){shop.r[open]=mul;saveShop()}if(ck_)keepCook();return syncMul()}
  if(d.shop){const id=d.shop;if(id in shop.r)delete shop.r[id];else{shop.r[id]=mul;toast("Felkerült a bevásárlólistára.")}saveShop();b.innerHTML=shopLabel(id);b.setAttribute("aria-pressed",id in shop.r);return}
@@ -311,8 +348,9 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
  if(d.logrm){const x=log.find(e=>e.k==d.logrm);log=log.filter(e=>e!==x);saveLog();redraw();return toast("Töröltem a bejegyzést.",()=>{log.push(x);saveLog();if(view==="log")redraw()})}
  if(d.step)return toStep(ck_.i+ +d.step);if(d.to)return toStep(+d.to);
  if(d.min){const o=$("output",b.parentElement);o.value=Math.max(1,Math.min(180,+o.value+ +d.min))}});
-document.addEventListener("input",e=>{if(e.target.type==="search"){F.q=e.target.value;$(".res").innerHTML=resHtml()}});
+document.addEventListener("input",e=>{if(e.target.type==="search"){F.q=e.target.value;frissit()}});
 document.addEventListener("change",async e=>{const t=e.target,d=t.dataset;
+ if(d.sel){F[d.sel]=t.value;frissit()}
  if("done" in d){shop.done=shop.done.filter(x=>x!==d.done);if(t.checked)shop.done.push(d.done);saveShop()}
  if("got" in d){t.checked?ck_.got.add(+d.got):ck_.got.delete(+d.got);keepCook()}
  if(d.file&&t.files[0]){const f=t.files[0];t.value="";if(d.file==="backup")return restore(f);toast("Betöltöm a recepteket…");try{const n=await importPack(f);rDish=rDish||R[0];draw();route();toast(n+" recept betöltve.")}catch(x){toast(x.message)}}});
@@ -323,5 +361,5 @@ document.addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))re
  if(ck_){if(dir)toStep(ck_.i+dir);else if(e.key==="Escape")location.hash="#/recept/"+ck_.r.id}else if(open){if(e.key==="Escape")location.hash="#/"+V[view][0]}else if(dir&&view==="rec"&&R.length)step(dir)});
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();fitStep()},120)});
 document.fonts?.addEventListener?.("loadingdone",()=>fit());
-(async()=>{loadState();try{await loadPack()}catch(e){console.error(e)}rDish=by("falatok")||R[0];route();if("serviceWorker" in navigator&&typeof CSOMAG==="undefined"&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});window.kesz=true})();
+(async()=>{loadState();try{await loadPack()}catch(e){console.error(e)}atvisz();rDish=pentek()?rnd(R.filter(r=>r.c!=="fo"&&HERO[r.id]))||R[0]:by("falatok")||R[0];route();if("serviceWorker" in navigator&&typeof CSOMAG==="undefined"&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});window.kesz=true})();
 </script></body></html>
