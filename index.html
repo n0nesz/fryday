@@ -280,6 +280,13 @@ nav .ic,nav .tobb{display:none}
 .fx{position:fixed;z-index:200;display:block;pointer-events:none}
 /* a sor a szöveggel együtt nőjön, különben az üveglap a képernyő aljánál véget ér */
 .det{grid-auto-rows:max-content}
+/* ── receptcsempék: hézag és lekerekített sarok; a sarok sugara = üveglap sugara + a lap behúzása ── */
+.res,.aj{--cs:34px;gap:16px;padding-left:28px;padding-right:28px}.res{padding-bottom:calc(28px + var(--sb))}.aj{padding-top:24px;padding-bottom:28px}
+.cell,.band{border-radius:var(--cs)}.band:focus-visible{outline-offset:-4px}
+.aje>div{padding:64px 14px 30px 0}.res .empty{padding-left:0}
+@media(max-width:1000px){.aje>div{padding:8px 0 12px}}
+@media(max-width:600px){.res,.aj{--cs:24px;gap:10px;padding-left:12px;padding-right:12px}.res{padding-bottom:calc(16px + var(--sb))}.aj{padding-top:16px;padding-bottom:18px}.aje>div{padding:6px 4px 10px}}
+.sub-page .res{padding-left:0;padding-right:0}
 </style></head>
 <body><main id="app"></main><div id="over"></div><div id="toast" role="status"></div>
 <script>
